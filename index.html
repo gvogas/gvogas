@@ -43,7 +43,7 @@
       "addressRegion": "QC",
       "addressCountry": "CA"
     },
-    "knowsAbout": ["Software Development", "Mobile Development", "Web Development", "Robotics", "IoT", "Cloud Development"],
+    "knowsAbout": ["Software Development", "Mobile Development", "Web Development", "Embedded Systems", "Game Development", "Robotics", "IoT", "Cloud Development", "Self-hosting"],
     "sameAs": [
       "https://github.com/gvogas",
       "https://www.linkedin.com/in/georgevogas/",
@@ -264,6 +264,9 @@
               <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
                 <li>In-app photo capture, auto-compression, and background upload to Firebase Storage</li>
                 <li>Light/dark mode, text scaling, and multi-language support, all persisted across sessions</li>
+                <li>Live staff map for admins, and each employee's day as a route they can open in Google Maps</li>
+                <li>"Time to leave" reminders based on live traffic, shown as a Lock Screen Live Activity on iPhone</li>
+                <li>Clients sync to the company's Wave accounting account; turning finished appointments into Wave invoices is next</li>
               </ul>
               <p class="card__arch"><strong>Architecture:</strong> Feature-first folder structure; all DB access mediated through per-feature service classes, so screens never query Firestore directly.</p></details>
             </div>
@@ -285,11 +288,12 @@
             </div>
             <h3 class="card__title">Term</h3>
             <p class="card__desc">
-              A student tracker for courses, timetables, deadlines, grades, and study time, used by a small group of classmates. It works offline and syncs when you're back online. 700+ commits so far.
+              A student tracker for courses, timetables, deadlines, grades, and study time, used by a small group of classmates. It works offline and syncs when you're back online. 750+ commits so far.
             </p>
             <ul class="card__bullets">
               <li>An "Up next" list ranks what to work on now and says why ("Exam in 4 days · worth 30%")</li>
               <li>AI import reads course outlines and timetable screenshots, then shows a preview before anything is saved</li>
+              <li>A Study section with a timer, a daily plan for upcoming exams, and flashcards AI can make from your PDFs or slides</li>
             </ul>
             <div class="card__stack">
               <span class="pill">TypeScript</span>
@@ -301,10 +305,146 @@
             <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
               <li>Grade math: weighted categories, drop-lowest rules, "what if" scores, and GPA by semester</li>
               <li>Shared classes and team projects with roles, invites, an inbox, and an activity feed</li>
+              <li>Study rooms with chat, and an optional Study Buddy pet that earns coins and levels up as you study</li>
               <li>Private calendar feed for Google or Apple Calendar, push digests, undo, and JSON/CSV export</li>
             </ul>
             <p class="card__arch"><strong>Also used:</strong> IndexedDB · Workers AI · Vitest</p>
             <p class="card__arch"><strong>Architecture:</strong> Local-first. The UI reads from IndexedDB and syncs to a Worker API on D1. Pushing to main runs checks, applies migrations, and deploys through GitHub Actions.</p></details>
+          </article>
+
+          <!-- Headroom -->
+          <article class="card" style="--card-tint:#0e7490">
+            <div class="card__header">
+              <div class="card__meta">
+                <div class="card__tags">
+                  <span class="tag tag--solo">Solo</span>
+                  <span class="tag tag--deployed">Coming soon</span>
+                </div>
+                <a href="https://gvogas.github.io/Spending-Tracker-pages/" target="_blank" rel="noopener noreferrer" class="card__link">
+                  Site <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <h3 class="card__title">Headroom</h3>
+            <p class="card__desc">
+              An iPhone app that answers one question: how much can I safely spend before payday? You enter your balance, payday, and bills, and it gives you a number per day. No account, no bank login, and nothing leaves the phone.
+            </p>
+            <ul class="card__bullets">
+              <li>Safe to spend = balance − bills due before payday − set-asides, divided by the days left, in exact cents</li>
+              <li>Home-screen widgets and Siri logging with no setup; an Apple Watch app is built for version 1.1</li>
+            </ul>
+            <div class="card__stack">
+              <span class="pill">SwiftUI</span>
+              <span class="pill">iOS</span>
+              <span class="pill">Widgets</span>
+              <span class="pill">Siri &amp; Shortcuts</span>
+              <span class="pill">Face ID</span>
+            </div>
+            <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
+              <li>"Can I spend this?" check that recalculates with bills and savings protected</li>
+              <li>Face ID lock, hide-amounts mode, and passphrase-encrypted backups</li>
+              <li>English and French (Canada); every feature is free, with no tracking code</li>
+            </ul></details>
+          </article>
+
+          <!-- Bureau (wide) -->
+          <article class="card card--wide" style="--card-tint:#1e40af">
+            <div class="card__aside">
+              <div class="card__header">
+                <div class="card__meta">
+                  <div class="card__tags">
+                    <span class="tag tag--solo">Lead dev</span>
+                    <span class="tag tag--deployed">Hardware</span>
+                  </div>
+                  <a href="https://github.com/Georgeos-Development-Good-Morning/Bureau" target="_blank" rel="noopener noreferrer" class="card__link">
+                    View Repo <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+              <h3 class="card__title">Bureau</h3>
+              <div class="card__stack">
+                <span class="pill">C</span>
+                <span class="pill">ESP-IDF</span>
+                <span class="pill">LVGL</span>
+                <span class="pill">ESP32-S3</span>
+                <span class="pill">Python</span>
+                <span class="pill">WebSockets</span>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__desc">
+                A 7-inch touchscreen that sits on your desk and shows your computer and your day. It runs on an ESP32-S3 board and gets its data over Wi-Fi from a small Python app on Windows or macOS. 200+ commits, built with Matthew Pietra.
+              </p>
+              <ul class="card__bullets">
+                <li>Home screen with the clock, weather, what's playing, PC load, countdowns, the next bus, smart lights, and when Claude Code needs you</li>
+                <li>Three themes, a standby clock, and a dock of apps, all rendered by the real UI code in a simulator for the screenshots</li>
+              </ul>
+              <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
+                <li>The board and the desktop app pair once, then talk over an encrypted WebSocket</li>
+                <li>Signed firmware updates over Wi-Fi, confirmed on the screen before anything installs</li>
+                <li>Windows installer and macOS build, with CI that tests whichever side changed</li>
+                <li>A full security review in December, with every finding fixed or written down</li>
+              </ul>
+              <p class="card__arch"><strong>Also used:</strong> TLS · GitHub Actions · Inno Setup · uv</p></details>
+            </div>
+          </article>
+
+          <!-- Hospital Nightmare -->
+          <article class="card" style="--card-tint:#7f1d1d">
+            <div class="card__header">
+              <div class="card__meta">
+                <div class="card__tags">
+                  <span class="tag tag--team">Team</span>
+                  <span class="tag tag--deployed">In progress</span>
+                </div>
+                <span class="card__link card__link--private" title="Team project, so the code stays private">
+                  <iconify-icon icon="lucide:lock" aria-hidden="true"></iconify-icon> Private repo
+                </span>
+              </div>
+            </div>
+            <h3 class="card__title">Hospital Nightmare</h3>
+            <p class="card__desc">
+              A first-person horror game set on a hospital night shift, made in Unity with four teammates. You finish your duties on each floor, take the lift up, and call for a rescue helicopter from the roof, while a doppelgänger shows up more often the higher you go.
+            </p>
+            <ul class="card__bullets">
+              <li>I built the shift timer, pause and admin menus, the sanity system and its sound effects, and the doppelgänger ending</li>
+              <li>Also mine: the walkie-talkie and its battery, the rooftop helicopters, and keeping your state and items between floors</li>
+            </ul>
+            <div class="card__stack">
+              <span class="pill">Unity</span>
+              <span class="pill">C#</span>
+              <span class="pill">NavMesh</span>
+            </div>
+          </article>
+
+          <!-- Raspberry Pi home lab -->
+          <article class="card" style="--card-tint:#be185d">
+            <div class="card__header">
+              <div class="card__meta">
+                <div class="card__tags">
+                  <span class="tag tag--solo">Solo</span>
+                  <span class="tag tag--deployed">Running</span>
+                </div>
+                <a href="https://github.com/gvogas/pi" target="_blank" rel="noopener noreferrer" class="card__link">
+                  View Repo <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <h3 class="card__title">Raspberry Pi home lab</h3>
+            <p class="card__desc">
+              A Raspberry Pi 5 that runs my own services, reachable only over my private Tailscale network.
+            </p>
+            <ul class="card__bullets">
+              <li>My own Forgejo git server (a self-hosted GitHub) with a CI runner, so Actions jobs run on the Pi</li>
+              <li>Grafana and Prometheus dashboards, plus a Python traffic watcher that uses Scapy to see which container talks to which site</li>
+            </ul>
+            <div class="card__stack">
+              <span class="pill">Linux</span>
+              <span class="pill">Docker Compose</span>
+              <span class="pill">Tailscale</span>
+              <span class="pill">Grafana</span>
+              <span class="pill">Python</span>
+            </div>
           </article>
 
           <!-- TicketMaestrix -->
@@ -341,41 +481,6 @@
             </ul>
             <p class="card__arch"><strong>Also used:</strong> Twig · RedBeanPHP · PHP-DI · Google Maps · cPanel</p>
             <p class="card__arch"><strong>Team:</strong> George Vogas · Fadwa Shalby · Lucas Coveyduck</p></details>
-          </article>
-
-          <!-- Headroom -->
-          <article class="card" style="--card-tint:#0e7490">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--solo">Solo</span>
-                  <span class="tag tag--deployed">Coming soon</span>
-                </div>
-                <a href="https://gvogas.github.io/Spending-Tracker-pages/" target="_blank" rel="noopener noreferrer" class="card__link">
-                  Site <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-            <h3 class="card__title">Headroom</h3>
-            <p class="card__desc">
-              An iPhone app that answers one question: how much can I safely spend before payday? You enter your balance, payday, and bills, and it gives you a number per day. No account, no bank login, and nothing leaves the phone.
-            </p>
-            <ul class="card__bullets">
-              <li>Safe to spend = balance − bills due before payday − set-asides, divided by the days left, in exact cents</li>
-              <li>Home-screen widget, Apple Watch complications, and Siri logging with no setup</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">iOS</span>
-              <span class="pill">watchOS</span>
-              <span class="pill">Widgets</span>
-              <span class="pill">Siri &amp; Shortcuts</span>
-              <span class="pill">Face ID</span>
-            </div>
-            <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-              <li>"Can I spend this?" check that recalculates with bills and savings protected</li>
-              <li>Face ID lock, hide-amounts mode, and passphrase-encrypted backups</li>
-              <li>English and French (Canada), with a one-time Pro upgrade and no tracking code</li>
-            </ul></details>
           </article>
 
           <!-- AI Study Assistant -->
@@ -425,6 +530,9 @@
                     <span class="tag tag--team">Team</span>
                     <span class="tag tag--academic">Academic</span>
                   </div>
+                  <a href="https://github.com/gvogas/IoT" target="_blank" rel="noopener noreferrer" class="card__link">
+                    View Repo <span aria-hidden="true">→</span>
+                  </a>
                 </div>
               </div>
               <h3 class="card__title">Smart Self-Checkout</h3>
@@ -434,23 +542,25 @@
                 <span class="pill">Raspberry Pi</span>
                 <span class="pill">ESP32</span>
                 <span class="pill">MQTT</span>
+                <span class="pill">Bluetooth LE</span>
                 <span class="pill">RFID</span>
                 <span class="pill">SQLite</span>
               </div>
             </div>
             <div class="card__body">
               <p class="card__desc">
-                A small self-checkout store on a Raspberry Pi. Customers scan items with RFID and pay with a membership card, and two fridges are monitored live by an ESP32. Built with Oliver D'Avino and Arend Markies.
+                A small self-checkout store on a Raspberry Pi. Customers scan items with RFID and pay with a membership card, and three fridges are monitored live. Built with Oliver D'Avino and Arend Markies.
               </p>
               <ul class="card__bullets">
-                <li>ESP32 firmware reads two DHT11 sensors and publishes temperature and humidity over MQTT</li>
+                <li>Two fridges have an ESP32 that publishes temperature and humidity over MQTT; the third has a Bluetooth sensor that also reports light and motion</li>
                 <li>Live fridge dashboard; over-threshold readings send an email alert, and replying YES turns on the fan</li>
               </ul>
               <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-                <li>RFID checkout, membership cards, receipts by email, and purchase history</li>
+                <li>RFID checkout, membership cards, loyalty points, receipts with charts by email, and purchase history</li>
                 <li>Admin side for products, stock, and customers, with low-stock and restock emails</li>
+                <li>Sales, profit, and tax reports for any period, and the whole site in 11 languages</li>
               </ul>
-              <p class="card__arch"><strong>My part:</strong> ESP32 and sensor code, the fan driver, the fridge dashboard, email alerts, and the product, inventory, and checkout flows.</p></details>
+              <p class="card__arch"><strong>My part:</strong> ESP32 and sensor code, the Bluetooth sensor bridge, the fan driver, the fridge dashboard, email alerts, and the product, inventory, tax, and checkout flows.</p></details>
             </div>
           </article>
 
@@ -599,6 +709,8 @@
               <span class="pill pill--lang" style="--brand:#4EAA25; --i:10"><iconify-icon icon="simple-icons:gnubash" aria-hidden="true"></iconify-icon>Shell</span>
               <span class="pill pill--lang" style="--brand:#00599C; --i:11"><iconify-icon icon="simple-icons:cplusplus" aria-hidden="true"></iconify-icon>C++</span>
               <span class="pill pill--lang" style="--brand:#DD1100; --i:12"><iconify-icon icon="simple-icons:wolfram" aria-hidden="true"></iconify-icon>Wolfram</span>
+              <span class="pill pill--lang" style="--brand:#A8554A; --i:13"><iconify-icon icon="simple-icons:c" aria-hidden="true"></iconify-icon>C</span>
+              <span class="pill pill--lang" style="--brand:#B7410E; --i:14"><iconify-icon icon="simple-icons:rust" aria-hidden="true"></iconify-icon>Rust</span>
             </div>
           </article>
 
@@ -630,6 +742,9 @@
               <span class="pill pill--framework" style="--brand:#E92063; --i:19"><iconify-icon icon="simple-icons:pydantic" aria-hidden="true"></iconify-icon>Pydantic</span>
               <span class="pill pill--framework" style="--brand:#F55036; --i:20"><iconify-icon icon="lucide:brain" aria-hidden="true"></iconify-icon>Groq</span>
               <span class="pill pill--framework" style="--brand:#635BFF; --i:21"><iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>Tavily</span>
+              <span class="pill pill--framework" style="--brand:#F05138; --i:22"><iconify-icon icon="simple-icons:swift" aria-hidden="true"></iconify-icon>SwiftUI</span>
+              <span class="pill pill--framework" style="--brand:#E7352C; --i:23"><iconify-icon icon="simple-icons:espressif" aria-hidden="true"></iconify-icon>ESP-IDF</span>
+              <span class="pill pill--framework" style="--brand:#343839; --i:24"><iconify-icon icon="lucide:monitor-smartphone" aria-hidden="true"></iconify-icon>LVGL</span>
             </div>
           </article>
 
@@ -654,6 +769,11 @@
               <span class="pill pill--infra" style="--brand:#4285F4; --i:12"><iconify-icon icon="simple-icons:googlecloud" aria-hidden="true"></iconify-icon>Cloud Functions</span>
               <span class="pill pill--infra" style="--brand:#C21325; --i:13"><iconify-icon icon="simple-icons:jest" aria-hidden="true"></iconify-icon>Jest</span>
               <span class="pill pill--infra" style="--brand:#885630; --i:14"><iconify-icon icon="simple-icons:composer" aria-hidden="true"></iconify-icon>Composer</span>
+              <span class="pill pill--infra" style="--brand:#2496ED; --i:15"><iconify-icon icon="simple-icons:docker" aria-hidden="true"></iconify-icon>Docker</span>
+              <span class="pill pill--infra" style="--brand:#242424; --i:16"><iconify-icon icon="simple-icons:tailscale" aria-hidden="true"></iconify-icon>Tailscale</span>
+              <span class="pill pill--infra" style="--brand:#F46800; --i:17"><iconify-icon icon="simple-icons:grafana" aria-hidden="true"></iconify-icon>Grafana</span>
+              <span class="pill pill--infra" style="--brand:#E6522C; --i:18"><iconify-icon icon="simple-icons:prometheus" aria-hidden="true"></iconify-icon>Prometheus</span>
+              <span class="pill pill--infra" style="--brand:#D4351C; --i:19"><iconify-icon icon="simple-icons:forgejo" aria-hidden="true"></iconify-icon>Forgejo</span>
             </div>
           </article>
 
@@ -698,13 +818,13 @@
             <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:server"></iconify-icon></span>
             <h3 class="study__title">Systems</h3>
             <p class="study__blurb">Getting my projects running on a server, then figuring out how to keep them running and make updates easier.</p>
-            <div class="study__skills"><span class="pill">Linux</span><span class="pill">Cloudflare</span><span class="pill">cPanel</span><span class="pill">GitHub Actions</span></div>
+            <div class="study__skills"><span class="pill">Linux</span><span class="pill">Docker</span><span class="pill">Self-hosting</span><span class="pill">Cloudflare</span><span class="pill">GitHub Actions</span></div>
           </li>
           <li class="study__item">
             <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:radio"></iconify-icon></span>
             <h3 class="study__title">IoT</h3>
             <p class="study__blurb">Our self-checkout store taught me how a microcontroller, a Raspberry Pi, and a web app talk to each other.</p>
-            <div class="study__skills"><span class="pill">ESP32</span><span class="pill">Raspberry Pi</span><span class="pill">MQTT</span><span class="pill">GPIO</span><span class="pill">Flask</span></div>
+            <div class="study__skills"><span class="pill">ESP32</span><span class="pill">Raspberry Pi</span><span class="pill">MQTT</span><span class="pill">Bluetooth LE</span><span class="pill">GPIO</span><span class="pill">Flask</span></div>
           </li>
         </ul>
         <div class="study__divider">
