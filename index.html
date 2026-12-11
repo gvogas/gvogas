@@ -4,23 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>George Vogas | CS Student · Montréal</title>
-  <meta name="description" content="Portfolio of George Vogas, a CS student at Vanier College in Montréal: mobile apps, web apps, IoT, and team projects." />
+  <meta name="description" content="Portfolio of George Vogas, a CS student at Vanier College in Montréal looking for an internship: mobile apps, web apps, hardware and team projects." />
   <link rel="canonical" href="https://gvogas.github.io/gvogas/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#f4f8fc" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gvogas.github.io/gvogas/" />
   <meta property="og:site_name" content="George Vogas" />
   <meta property="og:title" content="George Vogas | CS Student · Montréal" />
-  <meta property="og:description" content="Portfolio of George Vogas, a CS student at Vanier College in Montréal: mobile apps, web apps, IoT, and team projects." />
+  <meta property="og:description" content="Portfolio of George Vogas, a CS student at Vanier College in Montréal looking for an internship." />
   <meta property="og:image" content="https://gvogas.github.io/gvogas/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Hey, I'm George. CS student at Vanier College in Montréal." />
+  <meta property="og:image:alt" content="George Vogas, CS student at Vanier College in Montréal." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="George Vogas | CS Student · Montréal" />
   <meta name="twitter:description" content="Portfolio of George Vogas, a CS student at Vanier College in Montréal." />
@@ -33,936 +32,620 @@
     "name": "George Vogas",
     "url": "https://gvogas.github.io/gvogas/",
     "jobTitle": "Computer Science Student",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Vanier College"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Montréal",
-      "addressRegion": "QC",
-      "addressCountry": "CA"
-    },
-    "knowsAbout": ["Software Development", "Mobile Development", "Web Development", "Embedded Systems", "Game Development", "Robotics", "IoT", "Cloud Development", "Self-hosting"],
-    "sameAs": [
-      "https://github.com/gvogas",
-      "https://www.linkedin.com/in/georgevogas/",
-      "https://devpost.com/Terminator320"
-    ]
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Vanier College" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA" },
+    "knowsAbout": ["Mobile Development", "Web Development", "Embedded Systems", "Game Development", "IoT", "Self-hosting"],
+    "sameAs": ["https://github.com/gvogas", "https://www.linkedin.com/in/georgevogas/", "https://devpost.com/Terminator320"]
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script>
-    // Resolve the theme before styles apply to avoid a flash of the wrong scheme.
     document.documentElement.classList.add('js');
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    })();
+    try {
+      var t = localStorage.getItem('theme');
+      var q = /[?&]theme=(light|dark)/.exec(location.search); if (q) t = q[1];
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=11" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
-    }
-  }
-  </script>
-  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="bar__mark" href="#cover" aria-label="George Vogas, back to top"><span class="bar__init">GV</span> <span>Portfolio set</span></a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#sheets">Projects</a>
+      <a href="#notes">About</a>
+      <a href="#schedule">Skills</a>
+      <a href="#photos" class="bar__opt">Photos</a>
+      <a href="#contact" class="bar__cta">Contact</a>
+    </nav>
+    <button class="bar__theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 2.75v14.5A7.25 7.25 0 0 0 10 2.75Z" class="fill" /></svg>
+    </button>
+  </header>
 
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#hero" class="nav__logo" aria-label="George Vogas, back to top">GV</a>
-      <div class="nav__right">
-        <ul class="nav__links" id="nav-links" role="list">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#github">GitHub</a></li>
-          <li><a href="#stack">Stack</a></li>
-          <li><a href="#study">Study</a></li>
-          <li><a href="#contact" class="nav__cta">Contact</a></li>
-          <li class="nav__pill" aria-hidden="true"></li>
-        </ul>
-        <button class="nav__theme" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-          <svg class="nav__theme-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="nav__theme-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
-        <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span><span></span>
-        </button>
+  <main id="main">
+
+    <!-- Cover sheet -->
+    <section class="cover frame" id="cover" aria-labelledby="name">
+      <div class="cover__main">
+        <div>
+          <h1 class="letter cover__name" id="name">George<br />Vogas</h1>
+          <p class="cover__lede">CS student at Vanier College in Montréal, looking for an internship. I build software people use.</p>
+        </div>
+        <div>
+          <dl class="tb tb--row">
+            <div><dt>School</dt><dd>Vanier College</dd></div>
+            <div><dt>City</dt><dd>Montréal, QC</dd></div>
+            <div><dt>Issued</dt><dd class="mono">Dec 2026</dd></div>
+            <div><dt>Status</dt><dd class="red">Seeking internship</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="stamp" href="https://www.linkedin.com/in/georgevogas/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" /></svg></a>
+            <a class="link" href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="link" href="https://devpost.com/Terminator320" target="_blank" rel="noopener noreferrer">Devpost</a>
+          </div>
+        </div>
       </div>
+
+      <nav class="index" aria-labelledby="index-title">
+        <h2 class="index__title" id="index-title">Drawing index <span class="mono">9 sheets</span></h2>
+        <ol class="index__rows">
+          <li><a href="#es-pro" class="is-current"><span class="mono">A-01</span><span class="index__name">ES Pro</span><span class="index__kind">Mobile</span><span class="index__team">Client</span></a></li>
+          <li><a href="#term"><span class="mono">A-02</span><span class="index__name">Term</span><span class="index__kind">Web</span><span class="index__team">Solo</span></a></li>
+          <li><a href="#bureau"><span class="mono">A-03</span><span class="index__name">Bureau</span><span class="index__kind">Hardware</span><span class="index__team">Lead</span></a></li>
+          <li><a href="#ticketmaestrix"><span class="mono">A-04</span><span class="index__name">TicketMaestrix</span><span class="index__kind">Web</span><span class="index__team">Team of 3</span></a></li>
+          <li><a href="#headroom"><span class="mono">A-05</span><span class="index__name">Headroom</span><span class="index__kind">iPhone</span><span class="index__team">Solo</span></a></li>
+          <li><a href="#hospital-nightmare"><span class="mono">A-06</span><span class="index__name">Hospital Nightmare</span><span class="index__kind">Game</span><span class="index__team">Team of 5</span></a></li>
+          <li><a href="#pi"><span class="mono">A-07</span><span class="index__name">Pi home lab</span><span class="index__kind">Self-host</span><span class="index__team">Solo</span></a></li>
+          <li><a href="#ai-study"><span class="mono">A-08</span><span class="index__name">AI Study Assistant</span><span class="index__kind">Hackathon</span><span class="index__team">Team of 4</span></a></li>
+          <li><a href="#checkout"><span class="mono">A-09</span><span class="index__name">Smart Self-Checkout</span><span class="index__kind">Hardware</span><span class="index__team">Team of 3</span></a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- Project sheets -->
+    <div class="sheets" id="sheets">
+      <h2 class="visually-hidden">Projects</h2>
+
+      <article class="sheet frame" id="es-pro" aria-labelledby="t-es-pro">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-es-pro">ES Pro</h3>
+          <p class="sheet__lede">A service company paid me to replace their paper schedule with an app. They've used it every day since I handed it over.</p>
+          <ul class="notes">
+            <li>Shared appointment calendar, color-coded by employee, with separate admin and employee roles</li>
+            <li>Client directory with search that ignores accents</li>
+            <li>Employees can only sign up if an admin has already added their email</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>Admins see a live map of where staff are, and employees get their day's stops as a route they can open in Google Maps</li>
+              <li>"Time to leave" reminders based on live traffic, shown as a Lock Screen Live Activity on iPhone</li>
+              <li>Clients sync with the company's Wave accounting account in the background</li>
+              <li>Photos taken in the app are compressed and uploaded to Firebase Storage in the background</li>
+              <li>Light and dark mode, text size, and language settings saved between sessions</li>
+            </ul>
+            <p>The code is organized by feature. Screens never talk to Firestore directly; each feature has a service class that does. Next, finished appointments will turn into Wave invoices and payment status will show up in the app.</p>
+          </details>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Line drawing of a phone showing a shared calendar with color-coded appointments">
+            <g class="dw">
+              <rect x="145" y="14" width="130" height="272" rx="20" />
+              <rect x="155" y="34" width="110" height="232" rx="4" />
+              <path d="M193 24h34" />
+              <path d="M155 58h110M155 76h110" />
+              <path d="M191.7 76v190M228.3 76v190" />
+            </g>
+            <g class="dw dw--fill">
+              <rect x="159" y="84" width="29" height="34" />
+              <rect x="196" y="98" width="29" height="46" />
+              <rect x="232" y="84" width="29" height="22" />
+              <rect x="159" y="132" width="29" height="26" />
+              <rect x="232" y="122" width="29" height="40" />
+              <rect x="196" y="160" width="29" height="30" />
+              <rect x="159" y="176" width="29" height="44" />
+              <rect x="232" y="182" width="29" height="28" />
+            </g>
+            <g class="dim">
+              <path d="M188 101H118" /><circle cx="188" cy="101" r="2" />
+              <path d="M261 95h52" /><circle cx="261" cy="95" r="2" />
+              <path d="M210 190v40h96" /><circle cx="210" cy="190" r="2" />
+            </g>
+            <g class="dimt">
+              <text x="20" y="98">Appointment</text><text x="20" y="112">per employee</text>
+              <text x="318" y="92">Admin and</text><text x="318" y="106">employee roles</text>
+              <text x="312" y="234">Route to Maps</text>
+            </g>
+            <g class="mk">
+              <path d="M138.0 6.0A9.2 9.2 0 0 1 154.0 6.0A9.2 9.2 0 0 1 170.0 6.0A9.2 9.2 0 0 1 186.0 6.0A9.2 9.2 0 0 1 202.0 6.0A9.2 9.2 0 0 1 218.0 6.0A9.2 9.2 0 0 1 234.0 6.0A9.2 9.2 0 0 1 250.0 6.0A9.2 9.2 0 0 1 266.0 6.0A9.2 9.2 0 0 1 282.0 6.0A9.2 9.2 0 0 1 282.0 22.0A9.2 9.2 0 0 1 282.0 38.0A9.2 9.2 0 0 1 282.0 54.0A9.2 9.2 0 0 1 282.0 70.0A9.2 9.2 0 0 1 282.0 86.0A9.2 9.2 0 0 1 282.0 102.0A9.2 9.2 0 0 1 282.0 118.0A9.2 9.2 0 0 1 282.0 134.0A9.2 9.2 0 0 1 282.0 150.0A9.2 9.2 0 0 1 282.0 166.0A9.2 9.2 0 0 1 282.0 182.0A9.2 9.2 0 0 1 282.0 198.0A9.2 9.2 0 0 1 282.0 214.0A9.2 9.2 0 0 1 282.0 230.0A9.2 9.2 0 0 1 282.0 246.0A9.2 9.2 0 0 1 282.0 262.0A9.2 9.2 0 0 1 282.0 278.0A9.2 9.2 0 0 1 282.0 294.0A9.2 9.2 0 0 1 266.0 294.0A9.2 9.2 0 0 1 250.0 294.0A9.2 9.2 0 0 1 234.0 294.0A9.2 9.2 0 0 1 218.0 294.0A9.2 9.2 0 0 1 202.0 294.0A9.2 9.2 0 0 1 186.0 294.0A9.2 9.2 0 0 1 170.0 294.0A9.2 9.2 0 0 1 154.0 294.0A9.2 9.2 0 0 1 138.0 294.0A9.2 9.2 0 0 1 138.0 278.0A9.2 9.2 0 0 1 138.0 262.0A9.2 9.2 0 0 1 138.0 246.0A9.2 9.2 0 0 1 138.0 230.0A9.2 9.2 0 0 1 138.0 214.0A9.2 9.2 0 0 1 138.0 198.0A9.2 9.2 0 0 1 138.0 182.0A9.2 9.2 0 0 1 138.0 166.0A9.2 9.2 0 0 1 138.0 150.0A9.2 9.2 0 0 1 138.0 134.0A9.2 9.2 0 0 1 138.0 118.0A9.2 9.2 0 0 1 138.0 102.0A9.2 9.2 0 0 1 138.0 86.0A9.2 9.2 0 0 1 138.0 70.0A9.2 9.2 0 0 1 138.0 54.0A9.2 9.2 0 0 1 138.0 38.0A9.2 9.2 0 0 1 138.0 22.0A9.2 9.2 0 0 1 138.0 6.0" />
+            </g>
+          </svg>
+          <figcaption><span class="rev">1</span> In daily use by the client since handover</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-01 of 9</dd></div>
+          <div><dt>Type</dt><dd>Mobile app</dd></div>
+          <div><dt>Role</dt><dd>Client project, paid</dd></div>
+          <div><dt>Source</dt><dd>Private repo</dd></div>
+          <div><dt>Materials</dt><dd class="mats">Flutter · Dart · Firebase · Google Places API · Android · iOS</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="term" aria-labelledby="t-term">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-term">Term</h3>
+          <p class="sheet__lede">Tracks courses, timetables, deadlines, grades and study time. A small group of my classmates use it. It works offline and syncs when you reconnect.</p>
+          <ul class="notes">
+            <li>An "Up next" list tells you what to work on and why, e.g. "Exam in 4 days · worth 30% · 8 topics left"</li>
+            <li>Upload a course outline, school calendar or timetable screenshot and AI fills in your data. You review it before anything is saved.</li>
+            <li>A Study section with a timer, a daily plan for upcoming exams, and flashcards AI can make from your PDFs, slides or notes</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>Grade calculator with weighted categories, drop-lowest rules, "what if" scores, and GPA by semester</li>
+              <li>Shared classes and group projects with roles, invites, and an activity feed</li>
+              <li>Study rooms with chat, and an optional Study Buddy pet that earns coins as you study</li>
+              <li>Flashcard reviews are scheduled with spaced repetition in the browser, so they work offline</li>
+              <li>Calendar feed for Google or Apple Calendar, morning push notifications, undo, and JSON/CSV export</li>
+              <li>Admin page with accounts, error logs, and switches to turn features off for maintenance</li>
+            </ul>
+            <p>The app reads from IndexedDB in the browser and syncs with an API on Cloudflare Workers and D1. Every push to main runs type checks, tests and a build, applies database migrations, and deploys with GitHub Actions. There's also a staging site for testing branches.</p>
+          </details>
+          <p class="sheet__links"><a class="link" href="https://rounds.termanitor07.workers.dev" target="_blank" rel="noopener noreferrer">Live site</a><a class="link" href="https://github.com/gvogas/medDashboard" target="_blank" rel="noopener noreferrer">Source</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Line drawing of a browser window showing an Up next list beside a sidebar">
+            <g class="dw">
+              <rect x="40" y="40" width="340" height="216" rx="6" />
+              <path d="M40 62h340M118 62v194" />
+              <circle cx="54" cy="51" r="3" /><circle cx="65" cy="51" r="3" /><circle cx="76" cy="51" r="3" />
+              <path d="M52 82h50M52 98h40M52 114h46M52 130h36" />
+              <rect x="134" y="80" width="230" height="40" />
+              <rect x="134" y="128" width="230" height="40" />
+              <rect x="134" y="176" width="230" height="40" />
+              <path d="M146 94h120M146 106h70M146 142h100M146 154h84M146 190h110M146 202h60" />
+            </g>
+            <g class="dw dw--fill"><rect x="334" y="90" width="18" height="20" /></g>
+            <g class="dim">
+              <path d="M343 88V28" /><circle cx="343" cy="90" r="2" />
+              <path d="M40 274h340M40 268v12M380 268v12" />
+            </g>
+            <g class="dimt">
+              <text x="336" y="20" text-anchor="end">Exam in 4 days · worth 30%</text>
+              <text x="150" y="292">Works offline, syncs on reconnect</text>
+            </g>
+            <g class="mk"><path d="M126.0 72.0A7.4 7.4 0 0 1 138.9 72.0A7.4 7.4 0 0 1 151.9 72.0A7.4 7.4 0 0 1 164.8 72.0A7.4 7.4 0 0 1 177.8 72.0A7.4 7.4 0 0 1 190.7 72.0A7.4 7.4 0 0 1 203.7 72.0A7.4 7.4 0 0 1 216.6 72.0A7.4 7.4 0 0 1 229.6 72.0A7.4 7.4 0 0 1 242.5 72.0A7.4 7.4 0 0 1 255.5 72.0A7.4 7.4 0 0 1 268.4 72.0A7.4 7.4 0 0 1 281.4 72.0A7.4 7.4 0 0 1 294.3 72.0A7.4 7.4 0 0 1 307.3 72.0A7.4 7.4 0 0 1 320.2 72.0A7.4 7.4 0 0 1 333.2 72.0A7.4 7.4 0 0 1 346.1 72.0A7.4 7.4 0 0 1 359.1 72.0A7.4 7.4 0 0 1 372.0 72.0A8.0 8.0 0 0 1 372.0 86.0A8.0 8.0 0 0 1 372.0 100.0A8.0 8.0 0 0 1 372.0 114.0A8.0 8.0 0 0 1 372.0 128.0A7.4 7.4 0 0 1 359.1 128.0A7.4 7.4 0 0 1 346.1 128.0A7.4 7.4 0 0 1 333.2 128.0A7.4 7.4 0 0 1 320.2 128.0A7.4 7.4 0 0 1 307.3 128.0A7.4 7.4 0 0 1 294.3 128.0A7.4 7.4 0 0 1 281.4 128.0A7.4 7.4 0 0 1 268.4 128.0A7.4 7.4 0 0 1 255.5 128.0A7.4 7.4 0 0 1 242.5 128.0A7.4 7.4 0 0 1 229.6 128.0A7.4 7.4 0 0 1 216.6 128.0A7.4 7.4 0 0 1 203.7 128.0A7.4 7.4 0 0 1 190.7 128.0A7.4 7.4 0 0 1 177.8 128.0A7.4 7.4 0 0 1 164.8 128.0A7.4 7.4 0 0 1 151.9 128.0A7.4 7.4 0 0 1 138.9 128.0A7.4 7.4 0 0 1 126.0 128.0A8.0 8.0 0 0 1 126.0 114.0A8.0 8.0 0 0 1 126.0 100.0A8.0 8.0 0 0 1 126.0 86.0A8.0 8.0 0 0 1 126.0 72.0" /></g>
+          </svg>
+          <figcaption><span class="rev">2</span> Used by a group of my classmates</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-02 of 9</dd></div>
+          <div><dt>Type</dt><dd>Web app</dd></div>
+          <div><dt>Role</dt><dd>Solo</dd></div>
+          <div><dt>Commits</dt><dd class="mono">750+</dd></div>
+          <div><dt>Materials</dt><dd class="mats">TypeScript · React · Tailwind · Cloudflare Workers · D1 (SQLite) · IndexedDB · Workers AI · Vitest</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="bureau" aria-labelledby="t-bureau">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-bureau">Bureau</h3>
+          <p class="sheet__lede">A 7-inch touchscreen that sits on your desk and shows your computer and your day. It runs on an ESP32-S3 board and gets its data over Wi-Fi from a small Python app on Windows or macOS.</p>
+          <ul class="notes">
+            <li>The home screen shows the clock, weather, what's playing, PC load, countdowns, the next bus, smart lights, and when Claude Code needs you</li>
+            <li>Three themes, a standby clock, and a dock of apps. Every screenshot in the repo comes from the real UI running in a simulator.</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>The board and the desktop app pair once, then talk over an encrypted WebSocket</li>
+              <li>Signed firmware updates over Wi-Fi, with a confirmation on the screen before anything installs</li>
+              <li>Windows installer and macOS build, with CI that tests whichever side changed</li>
+              <li>A full security review in December, with every finding fixed or written down</li>
+            </ul>
+          </details>
+          <p class="sheet__links"><a class="link" href="https://github.com/Georgeos-Development-Good-Morning/Bureau" target="_blank" rel="noopener noreferrer">Source</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Line drawing of a 7-inch desk display on a stand, showing a clock and widgets">
+            <g class="dw">
+              <rect x="70" y="40" width="280" height="176" rx="8" />
+              <rect x="84" y="52" width="252" height="152" />
+              <path d="M180 216l-14 46h88l-14-46M150 262h120" />
+              <rect x="96" y="64" width="112" height="62" />
+              <rect x="216" y="64" width="108" height="28" />
+              <rect x="216" y="98" width="108" height="28" />
+              <rect x="96" y="134" width="70" height="58" />
+              <rect x="174" y="134" width="70" height="58" />
+              <rect x="252" y="134" width="72" height="58" />
+            </g>
+            <text class="clock" x="152" y="106" text-anchor="middle">12:40</text>
+            <g class="dim">
+              <path d="M84 204 336 52M336 52l14-9" />
+              <path d="M84 204l9-2M84 204l3-9M336 52l-9 2M336 52l-3 9" />
+            </g>
+            <g class="dimt"><text x="352" y="36">7 in</text>
+              <text x="276" y="280">ESP32-S3 · Wi-Fi</text></g>
+          </svg>
+          <figcaption><span class="rev">3</span> Signed over-the-air firmware updates, confirmed on screen</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-03 of 9</dd></div>
+          <div><dt>Type</dt><dd>Hardware + desktop app</dd></div>
+          <div><dt>Role</dt><dd>Lead developer, with Matthew Pietra</dd></div>
+          <div><dt>Commits</dt><dd class="mono">200+</dd></div>
+          <div><dt>Materials</dt><dd class="mats">C · ESP-IDF · LVGL · ESP32-S3 · Python · WebSockets · TLS · GitHub Actions</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="ticketmaestrix" aria-labelledby="t-tm">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-tm">TicketMaestrix</h3>
+          <p class="sheet__lede">An event ticketing site I built with Fadwa Shalby and Lucas Coveyduck. Customers buy tickets; admins manage events and sales.</p>
+          <ul class="notes">
+            <li>Built with Slim (a PHP MVC framework) and Twig templates</li>
+            <li>GitHub Actions deploys to cPanel on every push</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>User accounts, ticket purchases with Stripe, and order history</li>
+              <li>Admin dashboard for creating events, managing ticket stock, and viewing transactions</li>
+              <li>Translations for multiple languages</li>
+            </ul>
+          </details>
+          <p class="sheet__links"><a class="link" href="https://github.com/gvogas/Ticketmaestrix" target="_blank" rel="noopener noreferrer">Source</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Line drawing of an event ticket with a perforated stub">
+            <g class="dw">
+              <path d="M60 80h300v44a16 16 0 0 0 0 32v44H60v-44a16 16 0 0 0 0-32Z" />
+              <path d="M290 84v112" stroke-dasharray="4 5" />
+              <path d="M84 110h150M84 128h110M84 166h80M84 180h120" />
+              <rect x="306" y="112" width="40" height="56" />
+              <path d="M314 120v40M320 120v40M326 120v40M334 120v40M340 120v40" />
+            </g>
+            <g class="dim"><path d="M200 200v36h-26" /><circle cx="200" cy="200" r="2" /><path d="M326 80V50" /><circle cx="326" cy="80" r="2" /></g>
+            <g class="dimt"><text x="40" y="240">Paid with Stripe</text><text x="404" y="42" text-anchor="end">Stock per event</text></g>
+          </svg>
+          <figcaption><span class="rev">4</span> Deployed automatically on every push</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-04 of 9</dd></div>
+          <div><dt>Type</dt><dd>Web app</dd></div>
+          <div><dt>Role</dt><dd>Team of three</dd></div>
+          <div><dt>Materials</dt><dd class="mats">PHP · Slim · Twig · MySQL · Stripe · GitHub Actions · cPanel</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="headroom" aria-labelledby="t-headroom">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-headroom">Headroom</h3>
+          <p class="sheet__lede">Tells you how much you can spend per day until payday. You enter your balance, payday and bills. No account or bank login, and your data stays on your phone.</p>
+          <ul class="notes">
+            <li>Daily amount = (balance − bills due before payday − savings) ÷ days left</li>
+            <li>Home screen widgets and Siri support. An Apple Watch app is built and coming in version 1.1.</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>"Can I afford this?" check that tells you whether a purchase fits</li>
+              <li>Face ID lock, an option to hide amounts, and encrypted backups</li>
+              <li>English and French. Every feature is free, and there's no tracking.</li>
+            </ul>
+          </details>
+          <p class="sheet__links"><a class="link" href="https://gvogas.github.io/Spending-Tracker-pages/" target="_blank" rel="noopener noreferrer">Product page</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Line drawing of a phone showing a daily spending amount, with the formula annotated">
+            <g class="dw">
+              <rect x="150" y="14" width="120" height="272" rx="22" />
+              <rect x="160" y="34" width="100" height="232" rx="4" />
+              <path d="M196 24h28" />
+              <path d="M176 150h68M176 166h52" />
+              <rect x="172" y="196" width="76" height="12" />
+              <rect x="172" y="220" width="76" height="30" rx="4" />
+            </g>
+            <g class="dw dw--fill"><rect x="172" y="196" width="46" height="12" /></g>
+            <text class="clock clock--sm" x="210" y="120" text-anchor="middle">$ / day</text>
+            <g class="dim"><path d="M244 110h40v-40h20" /><circle cx="244" cy="110" r="2" /><path d="M248 202h56" /><circle cx="248" cy="202" r="2" /></g>
+            <g class="dimt"><text x="308" y="66">(balance − bills</text><text x="308" y="80">− savings)</text><text x="308" y="94">÷ days left</text><text x="308" y="206">Until payday</text></g>
+          </svg>
+          <figcaption><span class="rev">5</span> Coming to the App Store</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-05 of 9</dd></div>
+          <div><dt>Type</dt><dd>iPhone app</dd></div>
+          <div><dt>Role</dt><dd>Solo</dd></div>
+          <div><dt>Materials</dt><dd class="mats">Swift · SwiftUI · iOS · WidgetKit · Siri Shortcuts</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="hospital-nightmare" aria-labelledby="t-hn">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-hn">Hospital Nightmare</h3>
+          <p class="sheet__lede">A first-person horror game set on a hospital night shift, made in Unity. You finish your duties on each floor, take the lift up, and call for a rescue helicopter from the roof. A doppelgänger shows up more often the higher you go.</p>
+          <ul class="notes">
+            <li>I built the shift timer, pause and admin menus, the sanity system and its sound effects, the doppelgänger ending, and the walkie-talkie with its battery</li>
+            <li>I also made the rooftop helicopters and kept the player's state and items between floors</li>
+          </ul>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Section drawing of a hospital building with floors, a lift shaft and a rooftop helipad">
+            <g class="dw">
+              <path d="M110 270V70h200v200M90 270h240" />
+              <path d="M110 120h200M110 170h200M110 220h200" />
+              <rect x="236" y="70" width="34" height="200" />
+              <path d="M253 250V90M246 98l7-8 7 8" />
+              <path d="M130 70V54h80v16" />
+              <path d="M152 62h36M160 58v8M180 58v8M160 62" />
+            </g>
+            <g class="dimt">
+              <text x="124" y="102">Floor 3</text><text x="124" y="152">Floor 2</text><text x="124" y="202">Floor 1</text><text x="124" y="252">Lobby</text>
+              <text x="118" y="50" text-anchor="end">Roof · helicopter</text>
+            </g>
+            <g class="dim"><path d="M330 120v100M324 120h12M324 220h12" /><path d="M150 58 124 46" /></g>
+            <g class="dimt"><text x="342" y="166">More</text><text x="342" y="180">doppelgänger</text></g>
+            <g class="mk"><path d="M102.0 64.0A7.3 7.3 0 0 1 114.7 64.0A7.3 7.3 0 0 1 127.4 64.0A7.3 7.3 0 0 1 140.1 64.0A7.3 7.3 0 0 1 152.8 64.0A7.3 7.3 0 0 1 165.5 64.0A7.3 7.3 0 0 1 178.2 64.0A7.3 7.3 0 0 1 190.9 64.0A7.3 7.3 0 0 1 203.6 64.0A7.3 7.3 0 0 1 216.4 64.0A7.3 7.3 0 0 1 229.1 64.0A7.3 7.3 0 0 1 241.8 64.0A7.3 7.3 0 0 1 254.5 64.0A7.3 7.3 0 0 1 267.2 64.0A7.3 7.3 0 0 1 279.9 64.0A7.3 7.3 0 0 1 292.6 64.0A7.3 7.3 0 0 1 305.3 64.0A7.3 7.3 0 0 1 318.0 64.0A6.9 6.9 0 0 1 318.0 76.0A6.9 6.9 0 0 1 318.0 88.0A6.9 6.9 0 0 1 318.0 100.0A6.9 6.9 0 0 1 318.0 112.0A6.9 6.9 0 0 1 318.0 124.0A7.3 7.3 0 0 1 305.3 124.0A7.3 7.3 0 0 1 292.6 124.0A7.3 7.3 0 0 1 279.9 124.0A7.3 7.3 0 0 1 267.2 124.0A7.3 7.3 0 0 1 254.5 124.0A7.3 7.3 0 0 1 241.8 124.0A7.3 7.3 0 0 1 229.1 124.0A7.3 7.3 0 0 1 216.4 124.0A7.3 7.3 0 0 1 203.6 124.0A7.3 7.3 0 0 1 190.9 124.0A7.3 7.3 0 0 1 178.2 124.0A7.3 7.3 0 0 1 165.5 124.0A7.3 7.3 0 0 1 152.8 124.0A7.3 7.3 0 0 1 140.1 124.0A7.3 7.3 0 0 1 127.4 124.0A7.3 7.3 0 0 1 114.7 124.0A7.3 7.3 0 0 1 102.0 124.0A6.9 6.9 0 0 1 102.0 112.0A6.9 6.9 0 0 1 102.0 100.0A6.9 6.9 0 0 1 102.0 88.0A6.9 6.9 0 0 1 102.0 76.0A6.9 6.9 0 0 1 102.0 64.0" /></g>
+          </svg>
+          <figcaption><span class="rev">6</span> My systems: shift timer, sanity, walkie-talkie, ending</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-06 of 9</dd></div>
+          <div><dt>Type</dt><dd>Game</dd></div>
+          <div><dt>Role</dt><dd>Team of five</dd></div>
+          <div><dt>Source</dt><dd>Private repo</dd></div>
+          <div><dt>Materials</dt><dd class="mats">Unity · C#</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="pi" aria-labelledby="t-pi">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-pi">Raspberry Pi home lab</h3>
+          <p class="sheet__lede">A Raspberry Pi 5 that runs my own services, reachable only over my private Tailscale network.</p>
+          <ul class="notes">
+            <li><strong>Git server:</strong> Forgejo (a self-hosted GitHub) with a CI runner, so Actions jobs run on the Pi</li>
+            <li><strong>Dashboard:</strong> a start page plus Grafana and Prometheus graphs for every service and the Pi itself</li>
+            <li><strong>Traffic watcher:</strong> a Python service that uses Scapy to see which container talks to which site, and flags new destinations</li>
+          </ul>
+          <p class="sheet__links"><a class="link" href="https://github.com/gvogas/pi" target="_blank" rel="noopener noreferrer">Source</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Top-view line drawing of a Raspberry Pi board with its services labelled">
+            <g class="dw">
+              <rect x="80" y="70" width="260" height="170" rx="8" />
+              <path d="M104 84h170" stroke-dasharray="5 4" class="pins" />
+              <path d="M104 94h170" stroke-dasharray="5 4" class="pins" />
+              <rect x="150" y="128" width="64" height="64" />
+              <rect x="300" y="110" width="52" height="34" /><rect x="300" y="156" width="52" height="34" /><rect x="300" y="200" width="52" height="28" />
+              <circle cx="96" cy="86" r="5" /><circle cx="96" cy="224" r="5" /><circle cx="324" cy="86" r="5" />
+            </g>
+            <g class="dim"><path d="M182 192v52H120" /><circle cx="182" cy="192" r="2" /><path d="M214 140h58v-68h40" /><circle cx="214" cy="140" r="2" /></g>
+            <g class="dimt"><text x="18" y="262">Forgejo · Grafana</text><text x="18" y="276">Prometheus · Scapy</text><text x="316" y="62">Tailscale only</text></g>
+          </svg>
+          <figcaption><span class="rev">7</span> CI jobs for my repos run on this board</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-07 of 9</dd></div>
+          <div><dt>Type</dt><dd>Self-hosting</dd></div>
+          <div><dt>Role</dt><dd>Solo</dd></div>
+          <div><dt>Materials</dt><dd class="mats">Linux · Docker Compose · Tailscale · Forgejo · Grafana · Prometheus · Python · Scapy</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="ai-study" aria-labelledby="t-ai">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-ai">AI Study Assistant</h3>
+          <p class="sheet__lede">Built at MariHacks with a team of four. Turns notes, slides or a topic into study guides, flashcards and quizzes, and you get a plant that grows as you study.</p>
+          <ul class="notes">
+            <li>Searches the web with Tavily and generates content with LLaMA 3.3 on Groq</li>
+            <li>Builds study plans of up to 30 days and gives more time to topics you got wrong on quizzes</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>Accepts PDF, PowerPoint, text and Markdown files</li>
+              <li>Coins and upgrades; the plant heals on right answers and loses health on wrong ones</li>
+              <li>Optional Spotify controls</li>
+              <li>JWT login, rate limiting, encrypted Spotify tokens, and pytest tests</li>
+            </ul>
+          </details>
+          <p class="sheet__links"><a class="link" href="https://devpost.com/software/ai-study-assistant-giursf" target="_blank" rel="noopener noreferrer">Devpost</a><a class="link" href="https://github.com/gvogas/AI-Study-Assistant" target="_blank" rel="noopener noreferrer">Source</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Line drawing of a stack of flashcards beside a potted plant">
+            <g class="dw">
+              <rect x="70" y="96" width="180" height="116" />
+              <path d="M78 88h180v116" /><path d="M86 80h180v116" />
+              <path d="M90 130h80M90 148h130M90 166h110" />
+              <path d="M300 230h60l-8 40h-44Z" />
+              <path d="M330 230c0-30-4-50 0-80" />
+              <path d="M330 196c-18-4-30-16-32-32 18 2 30 14 32 32ZM331 176c16-6 30-20 30-38-18 4-28 18-30 38ZM330 150c-8-10-10-22-4-34 8 10 10 22 4 34Z" />
+            </g>
+            <g class="dim"><path d="M250 120h20v-60h40" /><circle cx="250" cy="120" r="2" /><path d="M352 168h12" /><circle cx="352" cy="168" r="2" /></g>
+            <g class="dimt"><text x="250" y="52">Up to 30-day plan</text><text x="368" y="152">Grows</text><text x="368" y="166">as you</text><text x="368" y="180">study</text></g>
+          </svg>
+          <figcaption><span class="rev">8</span> Hackathon build, MariHacks</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-08 of 9</dd></div>
+          <div><dt>Type</dt><dd>Hackathon</dd></div>
+          <div><dt>Role</dt><dd>Team of four</dd></div>
+          <div><dt>Materials</dt><dd class="mats">Python · FastAPI · Groq · Tavily · SQLite · JavaScript</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet frame" id="checkout" aria-labelledby="t-co">
+        <div class="sheet__body">
+          <h3 class="letter sheet__title" id="t-co">Smart Self-Checkout</h3>
+          <p class="sheet__lede">A small self-checkout store running on a Raspberry Pi, built with Oliver D'Avino and Arend Markies. Customers scan items with RFID and pay with a membership card. Three fridges are monitored live.</p>
+          <ul class="notes">
+            <li>Two fridges have an ESP32 that sends temperature and humidity over MQTT. The third has a Bluetooth sensor that also reports light and motion.</li>
+            <li>If a fridge gets too warm, you get an email. Reply YES and the fan turns on.</li>
+          </ul>
+          <details class="more">
+            <summary>More details</summary>
+            <ul class="notes">
+              <li>Loyalty points, emailed receipts with charts, and purchase history</li>
+              <li>Admin pages for products, stock and customers, with low-stock and restock emails</li>
+              <li>Sales, profit and tax reports for any period</li>
+              <li>The whole site and the receipt emails in 11 languages</li>
+            </ul>
+            <p>I wrote the ESP32 and sensor code, the Bluetooth sensor bridge, the fan control, the fridge dashboard, the email alerts, and the product, inventory, tax and checkout features.</p>
+          </details>
+          <p class="sheet__links"><a class="link" href="https://github.com/gvogas/IoT" target="_blank" rel="noopener noreferrer">Source</a></p>
+        </div>
+        <figure class="sheet__dwg">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Front elevation of three fridges, each labelled with its sensor">
+            <g class="dw">
+              <rect x="60" y="60" width="90" height="190" /><rect x="165" y="60" width="90" height="190" /><rect x="270" y="60" width="90" height="190" />
+              <path d="M60 110h90M165 110h90M270 110h90M138 128v40M243 128v40M348 128v40M50 250h320" />
+              <rect x="72" y="72" width="22" height="16" /><rect x="177" y="72" width="22" height="16" /><rect x="282" y="72" width="22" height="16" />
+            </g>
+            <g class="dim"><path d="M83 72V36" /><path d="M188 72V36" /><path d="M293 72V36" /></g>
+            <g class="dimt"><text x="58" y="30">ESP32 · MQTT</text><text x="164" y="30">ESP32 · MQTT</text><text x="276" y="30">BLE sensor</text>
+              <text x="100" y="276">Too warm → email → reply YES → fan on</text></g>
+          </svg>
+          <figcaption><span class="rev">9</span> I wrote the sensor, fan-control and alert code</figcaption>
+        </figure>
+        <dl class="tb tb--col">
+          <div><dt>Sheet</dt><dd class="mono">A-09 of 9</dd></div>
+          <div><dt>Type</dt><dd>Hardware, school project</dd></div>
+          <div><dt>Role</dt><dd>Team of three</dd></div>
+          <div><dt>Materials</dt><dd class="mats">Python · Flask · Raspberry Pi · ESP32 · MQTT · Bluetooth LE · RFID · SQLite</dd></div>
+        </dl>
+      </article>
     </div>
-  </nav>
 
-  <main id="main-content">
-
-    <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="container hero__content hero__content--split">
-        <div class="hero__copy">
-          <h1 class="hero__intro-title" aria-label="George Vogas"><span class="hero__word" aria-hidden="true"><span>George</span></span> <span class="hero__word" aria-hidden="true"><span>Vogas</span></span></h1>
-          <p class="hero__intro-description">I'm a computer science student at Vanier College in Montréal, and I'm looking for an internship.</p>
-        <p class="hero__tagline">
-          I build mobile apps, web apps, and the occasional bit of hardware. One of them is a
-          scheduling app I was commissioned to write, and the company that asked for it uses it every day.
-        </p>
-        <div class="hero__stats" id="github-stats-grid" aria-label="Live GitHub stats">
-          <span data-stat="commits"><strong class="github-stats__value"><span class="github-stats__shimmer" aria-hidden="true">000</span></strong> Commits</span>
-          <span data-stat="repos"><strong class="github-stats__value"><span class="github-stats__shimmer" aria-hidden="true">00</span></strong> Repos</span>
-          <span data-stat="stars"><strong class="github-stats__value"><span class="github-stats__shimmer" aria-hidden="true">00</span></strong> Stars</span>
-          <span data-stat="followers"><strong class="github-stats__value"><span class="github-stats__shimmer" aria-hidden="true">00</span></strong> Followers</span>
-        </div>
-        <div class="hero__links">
-          <a href="https://www.linkedin.com/in/georgevogas/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-          <a href="https://devpost.com/Terminator320" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            Devpost
-          </a>
-        </div>
-        </div>
-        <div class="hero__visual">
-            <svg class="circuit" id="hero-circuit" viewBox="-14 60 508 350" aria-hidden="true" focusable="false">
-              <defs>
-                <pattern id="circuit-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" /></pattern>
-                <radialGradient id="circuit-fade"><stop offset="0.35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-                <mask id="circuit-mask"><ellipse cx="240" cy="235" rx="250" ry="185" fill="url(#circuit-fade)"/></mask>
-              </defs>
-              <rect class="circuit__grid" x="0" y="60" width="480" height="350" fill="url(#circuit-grid)" mask="url(#circuit-mask)"/>
-              <g class="circuit__layer circuit__layer--back">
-                <g class="circuit__traces">
-                  <path class="circuit__trace" style="--i:0" pathLength="1" d="M180 194 L137 194 L96 152 L28 152"/>
-                  <path class="circuit__trace" style="--i:1" pathLength="1" d="M180 217 L114 217 L77 180 L9 180"/>
-                  <path class="circuit__trace" style="--i:2" pathLength="1" d="M180 240 L70 240"/>
-                  <path class="circuit__trace" style="--i:3" pathLength="1" d="M180 263 L133 263 L85 310 L18 310"/>
-                  <path class="circuit__trace" style="--i:4" pathLength="1" d="M180 286 L157 286 L95 348 L46 348"/>
-                  <path class="circuit__trace" style="--i:5" pathLength="1" d="M300 194 L345 194 L388 151 L452 151"/>
-                  <path class="circuit__trace" style="--i:6" pathLength="1" d="M300 217 L373 217 L411 179 L473 179"/>
-                  <path class="circuit__trace" style="--i:7" pathLength="1" d="M300 240 L435 240"/>
-                  <path class="circuit__trace" style="--i:8" pathLength="1" d="M300 263 L351 263 L399 312 L468 312"/>
-                  <path class="circuit__trace" style="--i:9" pathLength="1" d="M300 286 L328 286 L388 346 L436 346"/>
-                  <path class="circuit__trace" style="--i:10" pathLength="1" d="M205 180 L205 136 L168 99 L104 99"/>
-                  <path class="circuit__trace" style="--i:11" pathLength="1" d="M228 180 L228 108"/>
-                  <path class="circuit__trace" style="--i:12" pathLength="1" d="M252 180 L252 127 L284 95 L358 95"/>
-                  <path class="circuit__trace" style="--i:13" pathLength="1" d="M275 180 L275 155 L333 96"/>
-                  <path class="circuit__trace" style="--i:14" pathLength="1" d="M205 300 L205 328 L175 358 L138 358"/>
-                  <path class="circuit__trace" style="--i:15" pathLength="1" d="M231 300 L231 362"/>
-                  <path class="circuit__trace" style="--i:16" pathLength="1" d="M256 300 L256 342 L284 369 L330 369"/>
-                  <path class="circuit__trace" style="--i:17" pathLength="1" d="M282 300 L282 318 L315 352"/>
-                </g>
-                <g class="circuit__pulses">
-                  <path class="circuit__pulse" style="--d:0s" pathLength="1" d="M180 194 L137 194 L96 152 L28 152"/>
-                  <path class="circuit__pulse" style="--d:1.4s" pathLength="1" d="M180 240 L70 240"/>
-                  <path class="circuit__pulse" style="--d:4.8s" pathLength="1" d="M180 263 L133 263 L85 310 L18 310"/>
-                  <path class="circuit__pulse" style="--d:2.6s" pathLength="1" d="M300 194 L345 194 L388 151 L452 151"/>
-                  <path class="circuit__pulse" style="--d:0.6s" pathLength="1" d="M300 240 L435 240"/>
-                  <path class="circuit__pulse" style="--d:3.4s" pathLength="1" d="M300 286 L328 286 L388 346 L436 346"/>
-                  <path class="circuit__pulse" style="--d:2.0s" pathLength="1" d="M205 180 L205 136 L168 99 L104 99"/>
-                  <path class="circuit__pulse" style="--d:4.2s" pathLength="1" d="M252 180 L252 127 L284 95 L358 95"/>
-                  <path class="circuit__pulse" style="--d:1.0s" pathLength="1" d="M231 300 L231 362"/>
-                  <path class="circuit__pulse" style="--d:3.0s" pathLength="1" d="M256 300 L256 342 L284 369 L330 369"/>
-                </g>
-                <g class="circuit__nodes">
-                  <circle class="circuit__node" style="--i:0" cx="28" cy="152" r="4.5"/>
-                  <circle class="circuit__node" style="--i:1" cx="9" cy="180" r="4.5"/>
-                  <circle class="circuit__node" style="--i:3" cx="18" cy="310" r="4.5"/>
-                  <circle class="circuit__node" style="--i:4" cx="46" cy="348" r="4.5"/>
-                  <circle class="circuit__node" style="--i:5" cx="452" cy="151" r="4.5"/>
-                  <circle class="circuit__node" style="--i:6" cx="473" cy="179" r="4.5"/>
-                  <circle class="circuit__node" style="--i:8" cx="468" cy="312" r="4.5"/>
-                  <circle class="circuit__node" style="--i:9" cx="436" cy="346" r="4.5"/>
-                  <circle class="circuit__node" style="--i:10" cx="104" cy="99" r="4.5"/>
-                  <circle class="circuit__node" style="--i:11" cx="228" cy="108" r="4.5"/>
-                  <circle class="circuit__node" style="--i:12" cx="358" cy="95" r="4.5"/>
-                  <circle class="circuit__node" style="--i:13" cx="333" cy="96" r="4.5"/>
-                  <circle class="circuit__node" style="--i:14" cx="138" cy="358" r="4.5"/>
-                  <circle class="circuit__node" style="--i:16" cx="330" cy="369" r="4.5"/>
-                  <circle class="circuit__node" style="--i:17" cx="315" cy="352" r="4.5"/>
-                </g>
-              </g>
-              <g class="circuit__layer circuit__layer--front">
-                <g class="circuit__chip">
-                  <rect class="circuit__chip-glow" x="172" y="172" width="136" height="136" rx="20"/>
-                  <rect class="circuit__chip-body" x="180" y="180" width="120" height="120" rx="14"/>
-                  <rect class="circuit__chip-inner" x="196" y="196" width="88" height="88" rx="7"/>
-                  <path class="circuit__chip-glyph" d="M224 227L210 240L224 253M256 227L270 240L256 253M246 224L234 256"/>
-                </g>
-                <g class="circuit__pills">
-                  <g class="circuit__pill" style="--i:2"><rect x="-8" y="225" width="78" height="30" rx="15"/><text x="31" y="244" text-anchor="middle">Mobile</text></g>
-                  <g class="circuit__pill" style="--i:7"><rect x="435" y="225" width="58" height="30" rx="15"/><text x="464" y="244" text-anchor="middle">Web</text></g>
-                  <g class="circuit__pill" style="--i:15"><rect x="183" y="362" width="96" height="30" rx="15"/><text x="231" y="381" text-anchor="middle">Hardware</text></g>
-                </g>
-              </g>
-            </svg>
-        </div>
+    <!-- General notes (About) + Materials schedule (Skills) -->
+    <section class="frame split" aria-label="About and skills">
+      <div class="split__cell" id="notes">
+        <h2 class="letter section-title">General notes</h2>
+        <ol class="gnotes">
+          <li>I'm a CS student at Vanier College in Montréal. I've learned mostly by building: a scheduling app a client uses every day, a student tracker my classmates use, a ticketing site my team deployed, and an iPhone budgeting app on its way to the App Store.</li>
+          <li>Outside of class I work on robotics and hardware: microcontroller firmware, PID control, and sensor fusion. Right now that means a touchscreen desk display on an ESP32 and a home lab on a Raspberry Pi.</li>
+          <li>Outside of school I play hockey, follow the Habs, and shoot football and hockey games from the sidelines.</li>
+        </ol>
+      </div>
+      <div class="split__cell" id="schedule">
+        <h2 class="letter section-title">Materials schedule</h2>
+        <table class="sched">
+          <caption class="visually-hidden">Tools I work with, by area</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Tools</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mobile</th><td>Flutter, Dart, Swift, SwiftUI, Firebase</td></tr>
+            <tr><th scope="row">Web</th><td>TypeScript, React, Tailwind, Python, FastAPI, Flask, PHP</td></tr>
+            <tr><th scope="row">Hardware</th><td>ESP32, ESP-IDF, LVGL, Raspberry Pi, MQTT, RFID, C/C++</td></tr>
+            <tr><th scope="row">Games</th><td>Unity, C#</td></tr>
+            <tr><th scope="row">Data and hosting</th><td>Cloudflare Workers, MySQL, SQLite, Linux, Docker, Tailscale, Grafana, Prometheus, GitHub Actions</td></tr>
+            <tr><th scope="row">Also used</th><td>Java, Rust, .NET, HTML, CSS</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section section--alt" id="projects">
-      <div class="container">
-        <div class="section__head projects__heading reveal">
-          <div><h2 class="section__title">Projects</h2></div>
-          <p class="section__lede">The ones I'd most like to talk about. The rest are on <a href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-        </div>
-        <div class="projects__grid">
-
-          <!-- ES Pro (featured) -->
-          <article class="card card--featured" style="--card-tint:#1a56db">
-            <div class="card__aside">
-              <div class="card__header">
-                <div class="card__meta">
-                  <div class="card__tags">
-                    <span class="tag tag--production">Production</span>
-                    <span class="tag tag--commissioned">Commissioned</span>
-                  </div>
-                  <span class="card__link card__link--private" title="Client project, so the code stays private">
-                    <iconify-icon icon="lucide:lock" aria-hidden="true"></iconify-icon> Private repo
-                  </span>
-                </div>
-              </div>
-              <h3 class="card__title">ES Pro</h3>
-              <div class="card__stack">
-                <span class="pill">Flutter</span>
-                <span class="pill">Firebase</span>
-                <span class="pill">Google Places API</span>
-                <span class="pill">Dart</span>
-                <span class="pill">Android</span>
-                <span class="pill">iOS</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <p class="card__desc">
-                A service company was running its whole schedule on paper, so they hired me to replace it. It has been in daily use since I handed it over.
-              </p>
-              <ul class="card__bullets">
-                <li>Real-time appointment calendar with per-employee color coding and admin/employee role separation</li>
-                <li>Full client directory with accent-insensitive search across large record sets</li>
-                <li>Invite-only employee onboarding with pre-whitelisted email registration</li>
-              </ul>
-              <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-                <li>In-app photo capture, auto-compression, and background upload to Firebase Storage</li>
-                <li>Light/dark mode, text scaling, and multi-language support, all persisted across sessions</li>
-                <li>Live staff map for admins, and each employee's day as a route they can open in Google Maps</li>
-                <li>"Time to leave" reminders based on live traffic, shown as a Lock Screen Live Activity on iPhone</li>
-                <li>Clients sync to the company's Wave accounting account; turning finished appointments into Wave invoices is next</li>
-              </ul>
-              <p class="card__arch"><strong>Architecture:</strong> Feature-first folder structure; all DB access mediated through per-feature service classes, so screens never query Firestore directly.</p></details>
-            </div>
-          </article>
-
-          <!-- Term -->
-          <article class="card" style="--card-tint:#2563eb">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--solo">Solo</span>
-                  <span class="tag tag--deployed">Live</span>
-                </div>
-                <div class="card__links-multi">
-                  <a href="https://github.com/gvogas/medDashboard" target="_blank" rel="noopener noreferrer" class="card__link">Repo <span aria-hidden="true">→</span></a>
-                  <a href="https://rounds.termanitor07.workers.dev" target="_blank" rel="noopener noreferrer" class="card__link">Live <span aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-            <h3 class="card__title">Term</h3>
-            <p class="card__desc">
-              A student tracker for courses, timetables, deadlines, grades, and study time, used by a small group of classmates. It works offline and syncs when you're back online. 750+ commits so far.
-            </p>
-            <ul class="card__bullets">
-              <li>An "Up next" list ranks what to work on now and says why ("Exam in 4 days · worth 30%")</li>
-              <li>AI import reads course outlines and timetable screenshots, then shows a preview before anything is saved</li>
-              <li>A Study section with a timer, a daily plan for upcoming exams, and flashcards AI can make from your PDFs or slides</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">TypeScript</span>
-              <span class="pill">React</span>
-              <span class="pill">Tailwind</span>
-              <span class="pill">Cloudflare Workers</span>
-              <span class="pill">D1 (SQLite)</span>
-            </div>
-            <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-              <li>Grade math: weighted categories, drop-lowest rules, "what if" scores, and GPA by semester</li>
-              <li>Shared classes and team projects with roles, invites, an inbox, and an activity feed</li>
-              <li>Study rooms with chat, and an optional Study Buddy pet that earns coins and levels up as you study</li>
-              <li>Private calendar feed for Google or Apple Calendar, push digests, undo, and JSON/CSV export</li>
-            </ul>
-            <p class="card__arch"><strong>Also used:</strong> IndexedDB · Workers AI · Vitest</p>
-            <p class="card__arch"><strong>Architecture:</strong> Local-first. The UI reads from IndexedDB and syncs to a Worker API on D1. Pushing to main runs checks, applies migrations, and deploys through GitHub Actions.</p></details>
-          </article>
-
-          <!-- Headroom -->
-          <article class="card" style="--card-tint:#0e7490">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--solo">Solo</span>
-                  <span class="tag tag--deployed">Coming soon</span>
-                </div>
-                <a href="https://gvogas.github.io/Spending-Tracker-pages/" target="_blank" rel="noopener noreferrer" class="card__link">
-                  Site <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-            <h3 class="card__title">Headroom</h3>
-            <p class="card__desc">
-              An iPhone app that answers one question: how much can I safely spend before payday? You enter your balance, payday, and bills, and it gives you a number per day. No account, no bank login, and nothing leaves the phone.
-            </p>
-            <ul class="card__bullets">
-              <li>Safe to spend = balance − bills due before payday − set-asides, divided by the days left, in exact cents</li>
-              <li>Home-screen widgets and Siri logging with no setup; an Apple Watch app is built for version 1.1</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">SwiftUI</span>
-              <span class="pill">iOS</span>
-              <span class="pill">Widgets</span>
-              <span class="pill">Siri &amp; Shortcuts</span>
-              <span class="pill">Face ID</span>
-            </div>
-            <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-              <li>"Can I spend this?" check that recalculates with bills and savings protected</li>
-              <li>Face ID lock, hide-amounts mode, and passphrase-encrypted backups</li>
-              <li>English and French (Canada); every feature is free, with no tracking code</li>
-            </ul></details>
-          </article>
-
-          <!-- Bureau (wide) -->
-          <article class="card card--wide" style="--card-tint:#1e40af">
-            <div class="card__aside">
-              <div class="card__header">
-                <div class="card__meta">
-                  <div class="card__tags">
-                    <span class="tag tag--solo">Lead dev</span>
-                    <span class="tag tag--deployed">Hardware</span>
-                  </div>
-                  <a href="https://github.com/Georgeos-Development-Good-Morning/Bureau" target="_blank" rel="noopener noreferrer" class="card__link">
-                    View Repo <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-              <h3 class="card__title">Bureau</h3>
-              <div class="card__stack">
-                <span class="pill">C</span>
-                <span class="pill">ESP-IDF</span>
-                <span class="pill">LVGL</span>
-                <span class="pill">ESP32-S3</span>
-                <span class="pill">Python</span>
-                <span class="pill">WebSockets</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <p class="card__desc">
-                A 7-inch touchscreen that sits on your desk and shows your computer and your day. It runs on an ESP32-S3 board and gets its data over Wi-Fi from a small Python app on Windows or macOS. 200+ commits, built with Matthew Pietra.
-              </p>
-              <ul class="card__bullets">
-                <li>Home screen with the clock, weather, what's playing, PC load, countdowns, the next bus, smart lights, and when Claude Code needs you</li>
-                <li>Three themes, a standby clock, and a dock of apps, all rendered by the real UI code in a simulator for the screenshots</li>
-              </ul>
-              <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-                <li>The board and the desktop app pair once, then talk over an encrypted WebSocket</li>
-                <li>Signed firmware updates over Wi-Fi, confirmed on the screen before anything installs</li>
-                <li>Windows installer and macOS build, with CI that tests whichever side changed</li>
-                <li>A full security review in December, with every finding fixed or written down</li>
-              </ul>
-              <p class="card__arch"><strong>Also used:</strong> TLS · GitHub Actions · Inno Setup · uv</p></details>
-            </div>
-          </article>
-
-          <!-- Hospital Nightmare -->
-          <article class="card" style="--card-tint:#7f1d1d">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--team">Team</span>
-                  <span class="tag tag--deployed">In progress</span>
-                </div>
-                <span class="card__link card__link--private" title="Team project, so the code stays private">
-                  <iconify-icon icon="lucide:lock" aria-hidden="true"></iconify-icon> Private repo
-                </span>
-              </div>
-            </div>
-            <h3 class="card__title">Hospital Nightmare</h3>
-            <p class="card__desc">
-              A first-person horror game set on a hospital night shift, made in Unity with four teammates. You finish your duties on each floor, take the lift up, and call for a rescue helicopter from the roof, while a doppelgänger shows up more often the higher you go.
-            </p>
-            <ul class="card__bullets">
-              <li>I built the shift timer, pause and admin menus, the sanity system and its sound effects, and the doppelgänger ending</li>
-              <li>Also mine: the walkie-talkie and its battery, the rooftop helicopters, and keeping your state and items between floors</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">Unity</span>
-              <span class="pill">C#</span>
-              <span class="pill">NavMesh</span>
-            </div>
-          </article>
-
-          <!-- Raspberry Pi home lab -->
-          <article class="card" style="--card-tint:#be185d">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--solo">Solo</span>
-                  <span class="tag tag--deployed">Running</span>
-                </div>
-                <a href="https://github.com/gvogas/pi" target="_blank" rel="noopener noreferrer" class="card__link">
-                  View Repo <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-            <h3 class="card__title">Raspberry Pi home lab</h3>
-            <p class="card__desc">
-              A Raspberry Pi 5 that runs my own services, reachable only over my private Tailscale network.
-            </p>
-            <ul class="card__bullets">
-              <li>My own Forgejo git server (a self-hosted GitHub) with a CI runner, so Actions jobs run on the Pi</li>
-              <li>Grafana and Prometheus dashboards, plus a Python traffic watcher that uses Scapy to see which container talks to which site</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">Linux</span>
-              <span class="pill">Docker Compose</span>
-              <span class="pill">Tailscale</span>
-              <span class="pill">Grafana</span>
-              <span class="pill">Python</span>
-            </div>
-          </article>
-
-          <!-- TicketMaestrix -->
-          <article class="card" style="--card-tint:#0284c7">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--team">Team</span>
-                </div>
-                <a href="https://github.com/gvogas/Ticketmaestrix" target="_blank" rel="noopener noreferrer" class="card__link">
-                  View Repo <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-            <h3 class="card__title">TicketMaestrix</h3>
-            <p class="card__desc">
-              Event ticketing site built with two classmates and deployed to cPanel. Users bought tickets for concerts, raffles, and movies; admins managed events, inventory, and sales.
-            </p>
-            <ul class="card__bullets">
-              <li>Custom Slim MVC framework with Twig templating, no off-the-shelf CMS</li>
-              <li>CI/CD pipeline via GitHub Actions deploying to cPanel</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">PHP</span>
-              <span class="pill">Slim MVC</span>
-              <span class="pill">MySQL</span>
-              <span class="pill">Stripe</span>
-              <span class="pill">GitHub Actions</span>
-            </div>
-            <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-              <li>User accounts with event browsing, ticket purchase, and order history</li>
-              <li>Admin dashboard for event creation, ticket inventory control, and transaction monitoring</li>
-              <li>Internationalization support</li>
-            </ul>
-            <p class="card__arch"><strong>Also used:</strong> Twig · RedBeanPHP · PHP-DI · Google Maps · cPanel</p>
-            <p class="card__arch"><strong>Team:</strong> George Vogas · Fadwa Shalby · Lucas Coveyduck</p></details>
-          </article>
-
-          <!-- AI Study Assistant -->
-          <article class="card" style="--card-tint:#0891b2">
-            <div class="card__header">
-              <div class="card__meta">
-                <div class="card__tags">
-                  <span class="tag tag--hackathon">Hackathon</span>
-                  <span class="tag tag--team">Team</span>
-                </div>
-                <div class="card__links-multi">
-                  <a href="https://github.com/gvogas/AI-Study-Assistant" target="_blank" rel="noopener noreferrer" class="card__link">Repo <span aria-hidden="true">→</span></a>
-                  <a href="https://devpost.com/software/ai-study-assistant-giursf" target="_blank" rel="noopener noreferrer" class="card__link">Devpost <span aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-            <h3 class="card__title">AI Study Assistant</h3>
-            <p class="card__desc">
-              Hackathon project from MariHacks. Give it a topic, plus optionally your notes or slides, and it generates study material, with a coin economy and a quiz-linked plant companion layered on top.
-            </p>
-            <ul class="card__bullets">
-              <li>AI research + content agents generate structured notes, flashcards, and quiz questions at multiple difficulty levels</li>
-              <li>Personalized study plan with priority tagging, extra time auto-allocated to weak areas from quiz results</li>
-            </ul>
-            <div class="card__stack">
-              <span class="pill">Python</span>
-              <span class="pill">FastAPI</span>
-              <span class="pill">Groq (LLaMA 3.3)</span>
-              <span class="pill">Tavily</span>
-              <span class="pill">Vanilla JS</span>
-            </div>
-            <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-              <li>Supports uploaded PDF, PPTX, TXT, and MD files alongside live web research</li>
-              <li>Coin economy, growable plant pet with unlockable tier skins, and Spotify Connect integration</li>
-              <li>JWT auth, rate limiting, Fernet-encrypted tokens, full pytest async coverage</li>
-            </ul>
-            <p class="card__arch"><strong>Also used:</strong> SQLite · HTML · CSS</p>
-            <p class="card__arch"><strong>Team:</strong> George Vogas + 3 collaborators</p></details>
-          </article>
-
-          <!-- Smart Self-Checkout (wide) -->
-          <article class="card card--wide" style="--card-tint:#0b2a5b">
-            <div class="card__aside">
-              <div class="card__header">
-                <div class="card__meta">
-                  <div class="card__tags">
-                    <span class="tag tag--team">Team</span>
-                    <span class="tag tag--academic">Academic</span>
-                  </div>
-                  <a href="https://github.com/gvogas/IoT" target="_blank" rel="noopener noreferrer" class="card__link">
-                    View Repo <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-              <h3 class="card__title">Smart Self-Checkout</h3>
-              <div class="card__stack">
-                <span class="pill">Python</span>
-                <span class="pill">Flask</span>
-                <span class="pill">Raspberry Pi</span>
-                <span class="pill">ESP32</span>
-                <span class="pill">MQTT</span>
-                <span class="pill">Bluetooth LE</span>
-                <span class="pill">RFID</span>
-                <span class="pill">SQLite</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <p class="card__desc">
-                A small self-checkout store on a Raspberry Pi. Customers scan items with RFID and pay with a membership card, and three fridges are monitored live. Built with Oliver D'Avino and Arend Markies.
-              </p>
-              <ul class="card__bullets">
-                <li>Two fridges have an ESP32 that publishes temperature and humidity over MQTT; the third has a Bluetooth sensor that also reports light and motion</li>
-                <li>Live fridge dashboard; over-threshold readings send an email alert, and replying YES turns on the fan</li>
-              </ul>
-              <details class="project__details"><summary>Inside the build <span aria-hidden="true">+</span></summary><ul class="card__bullets">
-                <li>RFID checkout, membership cards, loyalty points, receipts with charts by email, and purchase history</li>
-                <li>Admin side for products, stock, and customers, with low-stock and restock emails</li>
-                <li>Sales, profit, and tax reports for any period, and the whole site in 11 languages</li>
-              </ul>
-              <p class="card__arch"><strong>My part:</strong> ESP32 and sensor code, the Bluetooth sensor bridge, the fan driver, the fridge dashboard, email alerts, and the product, inventory, tax, and checkout flows.</p></details>
-            </div>
-          </article>
-
-        </div>
+    <!-- Site photographs -->
+    <section class="frame photos" id="photos" aria-labelledby="photos-title">
+      <div class="photos__head">
+        <h2 class="letter section-title" id="photos-title">Site photographs</h2>
+        <p>Mostly football and hockey, shot from the sidelines as <a class="link" href="https://www.instagram.com/vogaslens/" target="_blank" rel="noopener noreferrer">@vogaslens</a>.</p>
       </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">About me</h2>
-        </div>
-        <div class="about__grid">
-          <div class="about__text">
-            <p>
-              I'm a CS student at Vanier College in Montréal. I've learned primarily by building:
-              a scheduling app a client uses every day, a student tracker my classmates use,
-              a ticketing site my team deployed, and an iPhone budgeting app on its way to the App Store.
-            </p>
-            <p>
-              Outside of coursework I work on <strong>robotics</strong> and hardware: microcontrollers,
-              PID control loops, and sensors, like the ESP32 fridge monitors in our self-checkout store. I'm also extending the scheduling app
-              with Wave invoicing.
-            </p>
-            <p>
-              Outside of school, I play <strong>hockey</strong> on weekends and follow the Habs.
-              I'm interested in hockey analytics: box scores, possession metrics, shot quality.
-            </p>
-          </div>
-          <div class="about__callout">
-            <p class="about__callout-label">Elsewhere</p>
-            <ul class="about__callout-list about__callout-list--links">
-              <li><a href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer">GitHub<span class="about__callout-note">all of the code</span></a></li>
-              <li><a href="https://www.linkedin.com/in/georgevogas/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="about__callout-note">fastest way to reach me</span></a></li>
-              <li><a href="https://devpost.com/Terminator320" target="_blank" rel="noopener noreferrer">Devpost<span class="about__callout-note">hackathon write-ups</span></a></li>
-            </ul>
-          </div>
-        </div>
+      <div class="photos__featured">
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0058.jpg" data-category="Football" aria-label="View football photograph 1"><img src="assets/photography/thumbs/_DSC0058.jpg" alt="Football players in action on the field" loading="eager" decoding="async" /><span class="photo__cap"><span class="mono">P-01</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0017.jpg" data-category="Hockey" aria-label="View hockey photograph 2"><img src="assets/photography/thumbs/_DSC0017.jpg" alt="Hockey players chasing the puck across the ice" loading="eager" decoding="async" /><span class="photo__cap"><span class="mono">P-02</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0057.jpg" data-category="Football" aria-label="View football photograph 3"><img src="assets/photography/thumbs/_DSC0057.jpg" alt="Football helmets lined up on the sideline" loading="eager" decoding="async" /><span class="photo__cap"><span class="mono">P-03</span> Football</span></button>
       </div>
+      <details class="more photos__more">
+        <summary>All 46 photographs</summary>
+        <div class="photos__grid">
+        <button type="button" class="photo" data-photo data-full="assets/photography/DSC_0315.jpg" data-category="Hockey" aria-label="View hockey photograph 4"><img src="assets/photography/thumbs/DSC_0315.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-04</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0004.jpg" data-category="Football" aria-label="View football photograph 5"><img src="assets/photography/thumbs/_DSC0004.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-05</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0006.jpg" data-category="Hockey" aria-label="View hockey photograph 6"><img src="assets/photography/thumbs/_DSC0006.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-06</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0020.jpg" data-category="Soccer" aria-label="View soccer photograph 7"><img src="assets/photography/thumbs/_DSC0020.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-07</span> Soccer</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0034.jpg" data-category="Hockey" aria-label="View hockey photograph 8"><img src="assets/photography/thumbs/_DSC0034.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-08</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0035.jpg" data-category="Hockey" aria-label="View hockey photograph 9"><img src="assets/photography/thumbs/_DSC0035.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-09</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0037.jpg" data-category="Hockey" aria-label="View hockey photograph 10"><img src="assets/photography/thumbs/_DSC0037.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-10</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0043.jpg" data-category="Hockey" aria-label="View hockey photograph 11"><img src="assets/photography/thumbs/_DSC0043.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-11</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0044.jpg" data-category="Football" aria-label="View football photograph 12"><img src="assets/photography/thumbs/_DSC0044.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-12</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0045.jpg" data-category="Soccer" aria-label="View soccer photograph 13"><img src="assets/photography/thumbs/_DSC0045.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-13</span> Soccer</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0054.jpg" data-category="Football" aria-label="View football photograph 14"><img src="assets/photography/thumbs/_DSC0054.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-14</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0056.jpg" data-category="Soccer" aria-label="View soccer photograph 15"><img src="assets/photography/thumbs/_DSC0056.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-15</span> Soccer</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0067.jpg" data-category="Football" aria-label="View football photograph 16"><img src="assets/photography/thumbs/_DSC0067.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-16</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0107.jpg" data-category="Football" aria-label="View football photograph 17"><img src="assets/photography/thumbs/_DSC0107.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-17</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0116.jpg" data-category="Hockey" aria-label="View hockey photograph 18"><img src="assets/photography/thumbs/_DSC0116.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-18</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0120.jpg" data-category="Hockey" aria-label="View hockey photograph 19"><img src="assets/photography/thumbs/_DSC0120.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-19</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0125.jpg" data-category="Hockey" aria-label="View hockey photograph 20"><img src="assets/photography/thumbs/_DSC0125.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-20</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0131.jpg" data-category="Football" aria-label="View football photograph 21"><img src="assets/photography/thumbs/_DSC0131.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-21</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0135.jpg" data-category="Hockey" aria-label="View hockey photograph 22"><img src="assets/photography/thumbs/_DSC0135.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-22</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0145.jpg" data-category="Football" aria-label="View football photograph 23"><img src="assets/photography/thumbs/_DSC0145.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-23</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0157.jpg" data-category="Football" aria-label="View football photograph 24"><img src="assets/photography/thumbs/_DSC0157.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-24</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0193.jpg" data-category="Hockey" aria-label="View hockey photograph 25"><img src="assets/photography/thumbs/_DSC0193.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-25</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0215.jpg" data-category="Football" aria-label="View football photograph 26"><img src="assets/photography/thumbs/_DSC0215.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-26</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0229.jpg" data-category="Hockey" aria-label="View hockey photograph 27"><img src="assets/photography/thumbs/_DSC0229.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-27</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0235.jpg" data-category="Football" aria-label="View football photograph 28"><img src="assets/photography/thumbs/_DSC0235.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-28</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0241.jpg" data-category="Soccer" aria-label="View soccer photograph 29"><img src="assets/photography/thumbs/_DSC0241.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-29</span> Soccer</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0259.jpg" data-category="Hockey" aria-label="View hockey photograph 30"><img src="assets/photography/thumbs/_DSC0259.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-30</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0270.jpg" data-category="Soccer" aria-label="View soccer photograph 31"><img src="assets/photography/thumbs/_DSC0270.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-31</span> Soccer</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0274.jpg" data-category="Football" aria-label="View football photograph 32"><img src="assets/photography/thumbs/_DSC0274.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-32</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0279.jpg" data-category="Football" aria-label="View football photograph 33"><img src="assets/photography/thumbs/_DSC0279.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-33</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0287.jpg" data-category="Football" aria-label="View football photograph 34"><img src="assets/photography/thumbs/_DSC0287.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-34</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0294.jpg" data-category="Hockey" aria-label="View hockey photograph 35"><img src="assets/photography/thumbs/_DSC0294.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-35</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0320.jpg" data-category="Hockey" aria-label="View hockey photograph 36"><img src="assets/photography/thumbs/_DSC0320.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-36</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0326.jpg" data-category="Hockey" aria-label="View hockey photograph 37"><img src="assets/photography/thumbs/_DSC0326.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-37</span> Hockey</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0347.jpg" data-category="Football" aria-label="View football photograph 38"><img src="assets/photography/thumbs/_DSC0347.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-38</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0353.jpg" data-category="Football" aria-label="View football photograph 39"><img src="assets/photography/thumbs/_DSC0353.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-39</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0357.jpg" data-category="Football" aria-label="View football photograph 40"><img src="assets/photography/thumbs/_DSC0357.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-40</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0358.jpg" data-category="Football" aria-label="View football photograph 41"><img src="assets/photography/thumbs/_DSC0358.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-41</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0373.jpg" data-category="Football" aria-label="View football photograph 42"><img src="assets/photography/thumbs/_DSC0373.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-42</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0378.jpg" data-category="Football" aria-label="View football photograph 43"><img src="assets/photography/thumbs/_DSC0378.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-43</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0389.jpg" data-category="Football" aria-label="View football photograph 44"><img src="assets/photography/thumbs/_DSC0389.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-44</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0485.jpg" data-category="Football" aria-label="View football photograph 45"><img src="assets/photography/thumbs/_DSC0485.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-45</span> Football</span></button>
+        <button type="button" class="photo" data-photo data-full="assets/photography/_DSC0646.jpg" data-category="Football" aria-label="View football photograph 46"><img src="assets/photography/thumbs/_DSC0646.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async" /><span class="photo__cap"><span class="mono">P-46</span> Football</span></button>
+        </div>
+      </details>
     </section>
-
-    <!-- GitHub Status -->
-    <section class="section section--alt activity" id="github">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">What the past year looked like</h2>
-        </div>
-        <p class="github-stats__subtitle">
-          A year of public contributions on
-          <a href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer">github.com/gvogas</a>.
-        </p>
-
-        <div class="github-graph" id="github-graph" aria-busy="true">
-          <div class="github-graph__header">
-            <span class="github-graph__total"><span class="github-stats__shimmer" aria-hidden="true">0,000</span> contributions</span>
-          </div>
-          <div class="github-graph__tabs" role="tablist" aria-label="Select contribution year"></div>
-          <div class="github-graph__scroll">
-            <div class="github-graph__chart">
-              <div class="github-graph__months" aria-hidden="true"></div>
-              <div class="github-graph__days" aria-hidden="true">
-                <span></span>
-                <span>Mon</span>
-                <span></span>
-                <span>Wed</span>
-                <span></span>
-                <span>Fri</span>
-                <span></span>
-              </div>
-              <div class="github-graph__grid" role="img" aria-label="Daily contribution heatmap for the past year"></div>
-            </div>
-          </div>
-          <div class="github-graph__legend" aria-hidden="true">
-            <span class="github-graph__legend-label">Less</span>
-            <span class="github-graph__cell" data-level="0"></span>
-            <span class="github-graph__cell" data-level="1"></span>
-            <span class="github-graph__cell" data-level="2"></span>
-            <span class="github-graph__cell" data-level="3"></span>
-            <span class="github-graph__cell" data-level="4"></span>
-            <span class="github-graph__legend-label">More</span>
-          </div>
-          <div class="github-graph__tooltip" role="tooltip" aria-hidden="true"></div>
-        </div>
-
-        <!-- Commit Skyline -->
-        <div class="activity__city" id="city">
-        <div class="city__heading reveal">
-          <div>
-            <h3 class="section__title city__title">My repos as a city</h3>
-          </div>
-          <p class="city__subtitle">Each building is one of my public repos. Taller ones have more code or recent commits. Drag to look around.</p>
-        </div>
-        <div class="city__dashboard">
-        <div class="city__toolbar">
-          <div class="city__location"><span class="city__live-dot" aria-hidden="true"></span> MONTRÉAL <span>/ NIGHT VIEW</span></div>
-          <div class="city__controls" aria-label="Skyline controls">
-            <button id="city-rotate" type="button" aria-pressed="false" disabled>Auto orbit</button>
-            <button id="city-reset" type="button" disabled><span aria-hidden="true">↺</span> Reset view</button>
-          </div>
-        </div>
-        <div class="city__wrap">
-                    <div class="city__loading" id="city-loading" aria-live="polite">
-            <span class="city__spinner" aria-hidden="true"></span>
-            <span>Loading repositories…</span>
-          </div>
-          <canvas id="city-canvas" role="img" aria-label="Isometric skyline of GitHub repositories"></canvas>
-          <div class="city__tooltip" id="city-tooltip" aria-hidden="true"></div>
-          <p class="city__touch-hint">Drag to explore <span>·</span> Scroll or pinch to zoom <span>·</span> Select a tower</p>
-          <div class="city__coordinates" aria-hidden="true">45°30′ N<br>73°34′ W</div>
-        </div>
-        <div class="city__legend"><p><span class="city__legend-bars" aria-hidden="true">▂▅█</span> Height reflects code size &amp; recent activity</p><p id="city-summary" aria-live="polite">Discover the repositories below</p></div>
-        <details class="city__directory"><summary>Explore repositories <span aria-hidden="true">↗</span></summary><div id="city-repos" class="city__repos"><a href="https://github.com/gvogas?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories on GitHub ↗</a></div></details>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tech Stack -->
-    <section class="section" id="stack">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">What I work with</h2>
-        </div>
-        <p class="sphere__subtitle">Drag to spin it, and click an icon to bring it to the front.</p>
-        <div class="sphere" id="skill-sphere" data-sphere>
-          <div class="sphere__stage" aria-hidden="true"></div>
-          <div class="stack__groups sphere__fallback">
-
-          <article class="stack__group stack__group--lang">
-            <header class="stack__group-header">
-              <span class="stack__group-dot stack__group-dot--lang" aria-hidden="true"></span>
-              <h3 class="stack__group-title">Languages</h3>
-            </header>
-            <div class="stack__pills">
-              <span class="pill pill--lang" style="--brand:#3776AB; --i:0"><iconify-icon icon="simple-icons:python" aria-hidden="true"></iconify-icon>Python</span>
-              <span class="pill pill--lang" style="--brand:#ED8B00; --i:1"><iconify-icon icon="simple-icons:openjdk" aria-hidden="true"></iconify-icon>Java</span>
-              <span class="pill pill--lang" style="--brand:#9B4F96; --i:2"><iconify-icon icon="simple-icons:csharp" aria-hidden="true"></iconify-icon>C#</span>
-              <span class="pill pill--lang" style="--brand:#0175C2; --i:3"><iconify-icon icon="simple-icons:dart" aria-hidden="true"></iconify-icon>Dart</span>
-              <span class="pill pill--lang" style="--brand:#B8860B; --i:4"><iconify-icon icon="simple-icons:javascript" aria-hidden="true"></iconify-icon>JavaScript</span>
-              <span class="pill pill--lang" style="--brand:#3178C6; --i:5"><iconify-icon icon="simple-icons:typescript" aria-hidden="true"></iconify-icon>TypeScript</span>
-              <span class="pill pill--lang" style="--brand:#F05138; --i:6"><iconify-icon icon="simple-icons:swift" aria-hidden="true"></iconify-icon>Swift</span>
-              <span class="pill pill--lang" style="--brand:#777BB4; --i:7"><iconify-icon icon="simple-icons:php" aria-hidden="true"></iconify-icon>PHP</span>
-              <span class="pill pill--lang" style="--brand:#E34F26; --i:8"><iconify-icon icon="simple-icons:html5" aria-hidden="true"></iconify-icon>HTML5</span>
-              <span class="pill pill--lang" style="--brand:#1572B6; --i:9"><iconify-icon icon="simple-icons:css3" aria-hidden="true"></iconify-icon>CSS3</span>
-              <span class="pill pill--lang" style="--brand:#4EAA25; --i:10"><iconify-icon icon="simple-icons:gnubash" aria-hidden="true"></iconify-icon>Shell</span>
-              <span class="pill pill--lang" style="--brand:#00599C; --i:11"><iconify-icon icon="simple-icons:cplusplus" aria-hidden="true"></iconify-icon>C++</span>
-              <span class="pill pill--lang" style="--brand:#DD1100; --i:12"><iconify-icon icon="simple-icons:wolfram" aria-hidden="true"></iconify-icon>Wolfram</span>
-              <span class="pill pill--lang" style="--brand:#A8554A; --i:13"><iconify-icon icon="simple-icons:c" aria-hidden="true"></iconify-icon>C</span>
-              <span class="pill pill--lang" style="--brand:#B7410E; --i:14"><iconify-icon icon="simple-icons:rust" aria-hidden="true"></iconify-icon>Rust</span>
-            </div>
-          </article>
-
-          <article class="stack__group stack__group--framework">
-            <header class="stack__group-header">
-              <span class="stack__group-dot stack__group-dot--framework" aria-hidden="true"></span>
-              <h3 class="stack__group-title">Frameworks &amp; Platforms</h3>
-            </header>
-            <div class="stack__pills">
-              <span class="pill pill--framework" style="--brand:#009688; --i:0"><iconify-icon icon="simple-icons:fastapi" aria-hidden="true"></iconify-icon>FastAPI</span>
-              <span class="pill pill--framework" style="--brand:#087EA4; --i:1"><iconify-icon icon="simple-icons:react" aria-hidden="true"></iconify-icon>React</span>
-              <span class="pill pill--framework" style="--brand:#06B6D4; --i:2"><iconify-icon icon="simple-icons:tailwindcss" aria-hidden="true"></iconify-icon>Tailwind</span>
-              <span class="pill pill--framework" style="--brand:#1F2933; --i:3"><iconify-icon icon="simple-icons:flask" aria-hidden="true"></iconify-icon>Flask</span>
-              <span class="pill pill--framework" style="--brand:#02569B; --i:4"><iconify-icon icon="simple-icons:flutter" aria-hidden="true"></iconify-icon>Flutter</span>
-              <span class="pill pill--framework" style="--brand:#512BD4; --i:5"><iconify-icon icon="simple-icons:dotnet" aria-hidden="true"></iconify-icon>.NET</span>
-              <span class="pill pill--framework" style="--brand:#5382A1; --i:6"><iconify-icon icon="simple-icons:openjdk" aria-hidden="true"></iconify-icon>JavaFX</span>
-              <span class="pill pill--framework" style="--brand:#1F2933; --i:7"><iconify-icon icon="simple-icons:unity" aria-hidden="true"></iconify-icon>Unity</span>
-              <span class="pill pill--framework" style="--brand:#6E9A1E; --i:8"><iconify-icon icon="lucide:feather" aria-hidden="true"></iconify-icon>Slim</span>
-              <span class="pill pill--framework" style="--brand:#5E9A38; --i:9"><iconify-icon icon="lucide:leaf" aria-hidden="true"></iconify-icon>Twig</span>
-              <span class="pill pill--framework" style="--brand:#635BFF; --i:10"><iconify-icon icon="simple-icons:stripe" aria-hidden="true"></iconify-icon>Stripe</span>
-              <span class="pill pill--framework" style="--brand:#4285F4; --i:11"><iconify-icon icon="simple-icons:googlemaps" aria-hidden="true"></iconify-icon>Google Maps</span>
-              <span class="pill pill--framework" style="--brand:#5A6166; --i:12"><iconify-icon icon="simple-icons:ios" aria-hidden="true"></iconify-icon>iOS</span>
-              <span class="pill pill--framework" style="--brand:#258A52; --i:13"><iconify-icon icon="simple-icons:android" aria-hidden="true"></iconify-icon>Android</span>
-              <span class="pill pill--framework" style="--brand:#0769AD; --i:14"><iconify-icon icon="simple-icons:jquery" aria-hidden="true"></iconify-icon>jQuery</span>
-              <span class="pill pill--framework" style="--brand:#D22128; --i:15"><iconify-icon icon="simple-icons:apache" aria-hidden="true"></iconify-icon>Apache</span>
-              <span class="pill pill--framework" style="--brand:#43853D; --i:16"><iconify-icon icon="simple-icons:nodedotjs" aria-hidden="true"></iconify-icon>Node.js</span>
-              <span class="pill pill--framework" style="--brand:#0175C2; --i:17"><iconify-icon icon="lucide:waves" aria-hidden="true"></iconify-icon>Riverpod</span>
-              <span class="pill pill--framework" style="--brand:#512BD4; --i:18"><iconify-icon icon="lucide:panels-top-left" aria-hidden="true"></iconify-icon>WinForms</span>
-              <span class="pill pill--framework" style="--brand:#E92063; --i:19"><iconify-icon icon="simple-icons:pydantic" aria-hidden="true"></iconify-icon>Pydantic</span>
-              <span class="pill pill--framework" style="--brand:#F55036; --i:20"><iconify-icon icon="lucide:brain" aria-hidden="true"></iconify-icon>Groq</span>
-              <span class="pill pill--framework" style="--brand:#635BFF; --i:21"><iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>Tavily</span>
-              <span class="pill pill--framework" style="--brand:#F05138; --i:22"><iconify-icon icon="simple-icons:swift" aria-hidden="true"></iconify-icon>SwiftUI</span>
-              <span class="pill pill--framework" style="--brand:#E7352C; --i:23"><iconify-icon icon="simple-icons:espressif" aria-hidden="true"></iconify-icon>ESP-IDF</span>
-              <span class="pill pill--framework" style="--brand:#343839; --i:24"><iconify-icon icon="lucide:monitor-smartphone" aria-hidden="true"></iconify-icon>LVGL</span>
-            </div>
-          </article>
-
-          <article class="stack__group stack__group--infra">
-            <header class="stack__group-header">
-              <span class="stack__group-dot stack__group-dot--infra" aria-hidden="true"></span>
-              <h3 class="stack__group-title">Data &amp; Infrastructure</h3>
-            </header>
-            <div class="stack__pills">
-              <span class="pill pill--infra" style="--brand:#E08A00; --i:0"><iconify-icon icon="simple-icons:firebase" aria-hidden="true"></iconify-icon>Firebase</span>
-              <span class="pill pill--infra" style="--brand:#F38020; --i:1"><iconify-icon icon="simple-icons:cloudflare" aria-hidden="true"></iconify-icon>Cloudflare Workers</span>
-              <span class="pill pill--infra" style="--brand:#C51A4A; --i:2"><iconify-icon icon="simple-icons:raspberrypi" aria-hidden="true"></iconify-icon>Raspberry Pi</span>
-              <span class="pill pill--infra" style="--brand:#E7352C; --i:3"><iconify-icon icon="simple-icons:espressif" aria-hidden="true"></iconify-icon>ESP32</span>
-              <span class="pill pill--infra" style="--brand:#660066; --i:4"><iconify-icon icon="simple-icons:mqtt" aria-hidden="true"></iconify-icon>MQTT</span>
-              <span class="pill pill--infra" style="--brand:#4479A1; --i:5"><iconify-icon icon="simple-icons:mysql" aria-hidden="true"></iconify-icon>MySQL</span>
-              <span class="pill pill--infra" style="--brand:#0F80CC; --i:6"><iconify-icon icon="simple-icons:sqlite" aria-hidden="true"></iconify-icon>SQLite</span>
-              <span class="pill pill--infra" style="--brand:#C71A36; --i:7"><iconify-icon icon="simple-icons:apachemaven" aria-hidden="true"></iconify-icon>Maven</span>
-              <span class="pill pill--infra" style="--brand:#B8860B; --i:8"><iconify-icon icon="simple-icons:linux" aria-hidden="true"></iconify-icon>Linux</span>
-              <span class="pill pill--infra" style="--brand:#2088FF; --i:9"><iconify-icon icon="simple-icons:githubactions" aria-hidden="true"></iconify-icon>GitHub Actions</span>
-              <span class="pill pill--infra" style="--brand:#FF6C2C; --i:10"><iconify-icon icon="simple-icons:cpanel" aria-hidden="true"></iconify-icon>cPanel</span>
-              <span class="pill pill--infra" style="--brand:#E08A00; --i:11"><iconify-icon icon="lucide:database" aria-hidden="true"></iconify-icon>Firestore</span>
-              <span class="pill pill--infra" style="--brand:#4285F4; --i:12"><iconify-icon icon="simple-icons:googlecloud" aria-hidden="true"></iconify-icon>Cloud Functions</span>
-              <span class="pill pill--infra" style="--brand:#C21325; --i:13"><iconify-icon icon="simple-icons:jest" aria-hidden="true"></iconify-icon>Jest</span>
-              <span class="pill pill--infra" style="--brand:#885630; --i:14"><iconify-icon icon="simple-icons:composer" aria-hidden="true"></iconify-icon>Composer</span>
-              <span class="pill pill--infra" style="--brand:#2496ED; --i:15"><iconify-icon icon="simple-icons:docker" aria-hidden="true"></iconify-icon>Docker</span>
-              <span class="pill pill--infra" style="--brand:#242424; --i:16"><iconify-icon icon="simple-icons:tailscale" aria-hidden="true"></iconify-icon>Tailscale</span>
-              <span class="pill pill--infra" style="--brand:#F46800; --i:17"><iconify-icon icon="simple-icons:grafana" aria-hidden="true"></iconify-icon>Grafana</span>
-              <span class="pill pill--infra" style="--brand:#E6522C; --i:18"><iconify-icon icon="simple-icons:prometheus" aria-hidden="true"></iconify-icon>Prometheus</span>
-              <span class="pill pill--infra" style="--brand:#D4351C; --i:19"><iconify-icon icon="simple-icons:forgejo" aria-hidden="true"></iconify-icon>Forgejo</span>
-            </div>
-          </article>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Areas of Study -->
-    <section class="section section--alt" id="study">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">What I'm studying</h2>
-          <p class="section__lede">What my courses have covered, and where I've used it.</p>
-        </div>
-        <ul class="study__list">
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:braces"></iconify-icon></span>
-            <h3 class="study__title">Software development</h3>
-            <p class="study__blurb">I'm learning how to organize my code so it's easier to change as a project grows.</p>
-            <div class="study__skills"><span class="pill">OOP</span><span class="pill">Design patterns</span><span class="pill">Multithreading</span><span class="pill">Synchronization</span></div>
-          </li>
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:smartphone"></iconify-icon></span>
-            <h3 class="study__title">Mobile development</h3>
-            <p class="study__blurb">My scheduling app and Headroom give me plenty to work through, from building screens to keeping data available offline.</p>
-            <div class="study__skills"><span class="pill">Flutter</span><span class="pill">Dart</span><span class="pill">Firebase</span><span class="pill">Swift</span><span class="pill">Offline-first</span></div>
-          </li>
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:globe"></iconify-icon></span>
-            <h3 class="study__title">Web development</h3>
-            <p class="study__blurb">I've been putting this into practice with Term and Ticketmaestrix, working on both the pages and what happens behind them.</p>
-            <div class="study__skills"><span class="pill">TypeScript</span><span class="pill">React</span><span class="pill">PHP</span><span class="pill">REST APIs</span><span class="pill">Twig</span></div>
-          </li>
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:database"></iconify-icon></span>
-            <h3 class="study__title">Database design</h3>
-            <p class="study__blurb">I'm learning how to structure data and write the queries my apps need.</p>
-            <div class="study__skills"><span class="pill">Normalization</span><span class="pill">Stored procedures</span><span class="pill">MySQL</span><span class="pill">Firestore</span></div>
-          </li>
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:server"></iconify-icon></span>
-            <h3 class="study__title">Systems</h3>
-            <p class="study__blurb">Getting my projects running on a server, then figuring out how to keep them running and make updates easier.</p>
-            <div class="study__skills"><span class="pill">Linux</span><span class="pill">Docker</span><span class="pill">Self-hosting</span><span class="pill">Cloudflare</span><span class="pill">GitHub Actions</span></div>
-          </li>
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:radio"></iconify-icon></span>
-            <h3 class="study__title">IoT</h3>
-            <p class="study__blurb">Our self-checkout store taught me how a microcontroller, a Raspberry Pi, and a web app talk to each other.</p>
-            <div class="study__skills"><span class="pill">ESP32</span><span class="pill">Raspberry Pi</span><span class="pill">MQTT</span><span class="pill">Bluetooth LE</span><span class="pill">GPIO</span><span class="pill">Flask</span></div>
-          </li>
-        </ul>
-        <div class="study__divider">
-          <h3>What I explore on my own</h3>
-          <p>A few interests outside my coursework.</p>
-        </div>
-        <ul class="study__list study__list--personal">
-          <li class="study__item study__item--self">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:cpu"></iconify-icon></span>
-            <h3 class="study__title">Robotics</h3>
-            <p class="study__blurb">I'm teaching myself how firmware, sensors, and control systems work together.</p>
-            <div class="study__skills"><span class="pill">Embedded C/C++</span><span class="pill">Firmware</span><span class="pill">PID control</span><span class="pill">Sensor fusion</span></div>
-          </li>
-          <li class="study__item study__item--play">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:activity"></iconify-icon></span>
-            <h3 class="study__title">Hockey analytics</h3>
-            <p class="study__blurb">I use hockey stats to explore things like possession and shot quality after a game.</p>
-            <div class="study__skills"><span class="pill">Scraping</span><span class="pill">Possession metrics</span><span class="pill">Shot quality</span></div>
-          </li>
-          <li class="study__item">
-            <span class="study__icon" aria-hidden="true"><iconify-icon icon="lucide:camera"></iconify-icon></span>
-            <h3 class="study__title">Photography</h3>
-            <p class="study__blurb">Outside of coding, I spend time behind the camera. Browse my <a class="photography__instagram" href="#photography">photo gallery</a> or find me on Instagram.</p>
-            <div class="study__skills"><a class="pill" href="https://www.instagram.com/vogaslens/" target="_blank" rel="noopener noreferrer">@vogaslens &rarr;</a></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Photography -->
-    <section class="section photography" id="photography" aria-labelledby="photography-title">
-      <div class="container">
-        <div class="photography__heading">
-          <div><p class="photography__eyebrow"><img class="photography__logo" src="assets/vogaslens-logo.png" alt="Vogas Lens" loading="lazy"></p><h2 class="section__title" id="photography-title">Photography</h2><p class="photography__intro">Mostly football and hockey, shot from the sidelines.</p></div>
-          <a class="photography__social" href="https://www.instagram.com/vogaslens/" target="_blank" rel="noopener noreferrer">@vogaslens <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="photography__featured"><button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 1"><img src="assets/photography/thumbs/_DSC0058.jpg" alt="Football players in action on the field" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 2"><img src="assets/photography/thumbs/_DSC0017.jpg" alt="Hockey players chasing the puck across the ice" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 3"><img src="assets/photography/thumbs/_DSC0057.jpg" alt="Football helmets lined up on the sideline" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button></div>
-        <details class="photography__more">
-          <summary><span class="photography__show">Explore the collection</span><span class="photography__hide">Close the collection</span><span class="photography__count">46 photographs <span aria-hidden="true">＋</span></span></summary>
-          <div class="photography__grid"><button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 4"><img src="assets/photography/thumbs/DSC_0315.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 5"><img src="assets/photography/thumbs/_DSC0004.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 6"><img src="assets/photography/thumbs/_DSC0006.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Soccer" aria-label="View soccer photograph 7"><img src="assets/photography/thumbs/_DSC0020.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Soccer</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 8"><img src="assets/photography/thumbs/_DSC0034.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 9"><img src="assets/photography/thumbs/_DSC0035.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 10"><img src="assets/photography/thumbs/_DSC0037.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 11"><img src="assets/photography/thumbs/_DSC0043.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 12"><img src="assets/photography/thumbs/_DSC0044.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Soccer" aria-label="View soccer photograph 13"><img src="assets/photography/thumbs/_DSC0045.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Soccer</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 14"><img src="assets/photography/thumbs/_DSC0054.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Soccer" aria-label="View soccer photograph 15"><img src="assets/photography/thumbs/_DSC0056.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Soccer</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 16"><img src="assets/photography/thumbs/_DSC0067.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 17"><img src="assets/photography/thumbs/_DSC0107.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 18"><img src="assets/photography/thumbs/_DSC0116.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 19"><img src="assets/photography/thumbs/_DSC0120.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 20"><img src="assets/photography/thumbs/_DSC0125.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 21"><img src="assets/photography/thumbs/_DSC0131.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 22"><img src="assets/photography/thumbs/_DSC0135.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 23"><img src="assets/photography/thumbs/_DSC0145.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 24"><img src="assets/photography/thumbs/_DSC0157.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 25"><img src="assets/photography/thumbs/_DSC0193.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 26"><img src="assets/photography/thumbs/_DSC0215.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 27"><img src="assets/photography/thumbs/_DSC0229.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 28"><img src="assets/photography/thumbs/_DSC0235.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Soccer" aria-label="View soccer photograph 29"><img src="assets/photography/thumbs/_DSC0241.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Soccer</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 30"><img src="assets/photography/thumbs/_DSC0259.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Soccer" aria-label="View soccer photograph 31"><img src="assets/photography/thumbs/_DSC0270.jpg" alt="Soccer photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Soccer</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 32"><img src="assets/photography/thumbs/_DSC0274.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 33"><img src="assets/photography/thumbs/_DSC0279.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 34"><img src="assets/photography/thumbs/_DSC0287.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 35"><img src="assets/photography/thumbs/_DSC0294.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 36"><img src="assets/photography/thumbs/_DSC0320.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Hockey" aria-label="View hockey photograph 37"><img src="assets/photography/thumbs/_DSC0326.jpg" alt="Hockey photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Hockey</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 38"><img src="assets/photography/thumbs/_DSC0347.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 39"><img src="assets/photography/thumbs/_DSC0353.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 40"><img src="assets/photography/thumbs/_DSC0357.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 41"><img src="assets/photography/thumbs/_DSC0358.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 42"><img src="assets/photography/thumbs/_DSC0373.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 43"><img src="assets/photography/thumbs/_DSC0378.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 44"><img src="assets/photography/thumbs/_DSC0389.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 45"><img src="assets/photography/thumbs/_DSC0485.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button>
-<button type="button" class="photography__photo" data-photo data-category="Football" aria-label="View football photograph 46"><img src="assets/photography/thumbs/_DSC0646.jpg" alt="Football photograph by George Vogas" loading="lazy" decoding="async"><span class="photography__caption"><span>Football</span><span class="photography__credit">@vogaslens</span></span></button></div>
-        </details>
-      </div>
-    </section>
-    <dialog class="photo-viewer" aria-label="Photography viewer">
-      <div class="photo-viewer__bar"><img class="photography__logo" src="assets/vogaslens-logo.png" alt="Vogas Lens"><button type="button" data-photo-close aria-label="Close photo viewer">Close ×</button></div>
-      <div class="photo-viewer__stage"><button type="button" data-photo-prev aria-label="Previous photograph">←</button><img alt=""><button type="button" data-photo-next aria-label="Next photograph">→</button></div>
-      <div class="photo-viewer__footer"><span data-photo-count aria-live="polite"></span><span>&copy; @vogaslens</span></div>
-    </dialog>
 
     <!-- Contact -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <div class="contact__inner">
-          <h2 class="contact__heading">Get in touch</h2>
-          <p class="contact__body">
-            I'm looking for an internship, and I'm happy to talk about a project even if
-            you're not hiring. LinkedIn is the fastest way to reach me.
-          </p>
-          <div class="contact__links">
-            <a href="https://www.linkedin.com/in/georgevogas/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://devpost.com/Terminator320" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Devpost
-            </a>
-          </div>
+    <section class="frame contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="letter contact__title" id="contact-title">Issued for<br />internship</h2>
+      <div class="contact__side">
+        <p>I'm looking for an internship, and I'm happy to just talk about projects too. LinkedIn is the fastest way to reach me.</p>
+        <div class="actions">
+          <a class="stamp" href="https://www.linkedin.com/in/georgevogas/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" /></svg></a>
+          <a class="link" href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="link" href="https://devpost.com/Terminator320" target="_blank" rel="noopener noreferrer">Devpost</a>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p class="footer__copy">
-        <span>George Vogas</span>
-        <span class="footer__sep" aria-hidden="true">·</span>
-        <span>Montréal, QC</span>
-        <span class="footer__sep" aria-hidden="true">·</span>
-        <span>&copy; 2026</span>
-      </p>
-      <nav class="footer__links" aria-label="Footer navigation">
-        <a href="https://github.com/gvogas" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/georgevogas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://devpost.com/Terminator320" target="_blank" rel="noopener noreferrer">Devpost</a>
-      </nav>
-    </div>
+  <footer class="foot frame">
+    <table class="revs">
+      <caption class="visually-hidden">Revision history</caption>
+      <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th></tr></thead>
+      <tbody><tr><td class="mono">3</td><td class="mono">Dec 2026</td><td>Reissued as a drawing set</td></tr></tbody>
+    </table>
+    <p class="foot__sig">Drawn by George Vogas · Montréal · &copy; 2026</p>
   </footer>
 
-  <script type="module" src="script.js?v=6"></script>
-  <script src="photography.js?v=2" defer></script>
-  <script src="study.js?v=1" defer></script>
+  <dialog class="photo-viewer" aria-label="Photograph viewer">
+    <div class="photo-viewer__bar"><span data-photo-count aria-live="polite"></span><button type="button" data-photo-close>Close</button></div>
+    <div class="photo-viewer__stage">
+      <button type="button" data-photo-prev aria-label="Previous photograph"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+      <img src="assets/photography/_DSC0058.jpg" alt="" loading="lazy" />
+      <button type="button" data-photo-next aria-label="Next photograph"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+    </div>
+    <p class="photo-viewer__foot">&copy; @vogaslens</p>
+  </dialog>
+
+  <script src="script.js?v=20" defer></script>
+  <script src="photography.js?v=20" defer></script>
 </body>
 </html>

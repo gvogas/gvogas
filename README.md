@@ -233,8 +233,6 @@ Outside of class I work on robotics (microcontroller firmware, PID control, sens
 
 ## Activity
 
-My [portfolio](https://gvogas.github.io/gvogas/#city) has a 3D view of my GitHub contributions.
-
 <details>
 <summary>Contribution graph</summary>
 

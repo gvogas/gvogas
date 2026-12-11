@@ -5,11 +5,11 @@
   const image = viewer.querySelector('.photo-viewer__stage img');
   const count = viewer.querySelector('[data-photo-count]');
   // Deter casual saving; publicly displayed images cannot be copy-protected.
-  document.querySelectorAll('.photography__photo, .photo-viewer__stage img').forEach(element => {
+  document.querySelectorAll('.photo, .photo-viewer__stage img').forEach(element => {
     element.addEventListener('contextmenu', event => event.preventDefault());
     element.addEventListener('dragstart', event => event.preventDefault());
   });
-  document.querySelectorAll('.photography__photo img, .photo-viewer__stage img').forEach(element => {
+  document.querySelectorAll('.photo img, .photo-viewer__stage img').forEach(element => {
     element.draggable = false;
   });
   let current = 0;
@@ -19,9 +19,9 @@
   function show(index) {
     current = (index + photos.length) % photos.length;
     const photo = photos[current];
-    image.src = photo.querySelector('img').src;
+    image.src = photo.dataset.full || photo.querySelector('img').src;
     image.alt = photo.querySelector('img').alt;
-    count.textContent = `${photo.dataset.category} / ${String(current + 1).padStart(2, '0')} of ${photos.length}`;
+    count.textContent = `P-${String(current + 1).padStart(2, '0')} · ${photo.dataset.category} · ${current + 1} of ${photos.length}`;
   }
 
   photos.forEach((photo, index) => {
