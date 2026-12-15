@@ -23,7 +23,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "clamp(4.5rem, min(16vw, 27svh), 15rem)"
+    fontSize: "clamp(4.5rem, min(16vw, 27svh, 30cqi), 15rem)"
     fontWeight: 800
     lineHeight: 0.88
     letterSpacing: "-0.005em"
@@ -191,7 +191,7 @@ Plotted bond and drafting ink with a single red markup pen; dark mode re-plots t
 **Character:** Archivo at width 66 and weight 800 is hand-lettering on a drawing: tall, condensed, uppercase, stacked tight. Public Sans is a plain civic sans that reads easily at length. Mono is the plotter's numbering, with tabular figures.
 
 ### Hierarchy
-- **Display** (800, width 66, `clamp(4.5rem, min(16vw, 27svh), 15rem)`, line-height 0.88, uppercase): the name on the cover sheet only. On narrow screens it becomes `clamp(4.5rem, 24vw, 10rem)`.
+- **Display** (800, width 66, `clamp(4.5rem, min(16vw, 27svh, 30cqi), 15rem)`, line-height 0.88, uppercase): the name on the cover sheet only, sized against its own column (`cqi`). On narrow screens it becomes `clamp(3.5rem, min(24vw, 30cqi), 10rem)`.
 - **Headline** (800, width 66, `clamp(2.75rem, 5vw, 5.5rem)`, 0.88, uppercase): project sheet titles. Breaks anywhere rather than overflow.
 - **Headline, section** (800, width 66, `clamp(2.5rem, 4.6vw, 4.25rem)`, 0.88, uppercase): secondary sheet titles (notes, schedule, photographs). The contact sheet uses a larger closing size (`clamp(3.5rem, 9vw, 8.5rem)`); the 404 sheet `clamp(4rem, 14vw, 11rem)`.
 - **Title** (Public Sans 600, 1.0625rem): project names in the drawing index; bold row headers in the schedule.
@@ -214,10 +214,10 @@ Plotted bond and drafting ink with a single red markup pen; dark mode re-plots t
 The page is a stack of framed sheets separated by the gutter (`clamp(14px, 2.4vw, 28px)`), with the body padded by the same gutter on all sides. Inside a sheet, cells are padded by `clamp(20px, 3vw, 40px)` and divided by 1px ink lines, never by gaps or background changes.
 
 - **Top bar:** sticky, 56px, fused to the first sheet (shares the frame; the cover drops its top border beneath it). A paper-coloured upward shadow masks content scrolling behind the gutter above it.
-- **Cover sheet:** two columns, the main cell and a 320 to 420px drawing index, filling the viewport height (capped at 1000px). Name and lede at the top, title block and actions pinned to the bottom.
+- **Cover sheet:** two columns, the main cell and a 320 to 420px drawing index, at least the viewport height (capped at 1000px) and growing when its content needs more, so nothing clips on short screens or at 200% zoom. The name is sized to its own column (`30cqi`), so it never runs into the index. Name and lede at the top, title block and actions pinned to the bottom; from 901 to 1180px the title block goes two by two.
 - **Project sheet:** three columns: body (1.05fr), drawing (1fr), title block (248px). Below 1180px the title block drops under the body and drawing as a two-column field grid; below 900px everything stacks.
 - **Split sheet:** two equal cells with a 1px ink divider, stacking below 900px.
-- **Drawing index:** a fixed column grid (50px number, flexible name, 76px kind, 70px team, right-aligned), reduced to three columns below 640px.
+- **Drawing index:** a fixed column grid (50px number, flexible name, 76px kind, 88px team, right-aligned), reduced to three columns below 640px.
 - **Breakpoints:** 1180px, 900px, 640px.
 - **Rhythm:** ruled rows at 9 to 14px vertical padding; 18 to 26px between blocks inside a cell.
 
@@ -246,22 +246,23 @@ Rubber-stamped and square.
 ### Title Block
 The ruled field grid that carries a sheet's provenance.
 - **Structure:** a 1px ink box divided into fields by 1px ink lines. Each field is a label (draft type, Field Grey) over a value (field-value type), padded 10px 14px 12px.
-- **Row variant:** four fields across (two by two on phones), used on the cover and the 404 sheet.
+- **Row variant:** four fields across (two by two on phones), used on the cover and the 404 sheet. The cover's fields are School, City, Available and Status.
 - **Column variant:** fields stacked in the sheet's right column (Sheet, Type, Role, Source or Commits, Materials).
 - **Values:** sheet numbers, dates and counts in mono; a status value may be red; materials lists in Second Ink.
 
 ### Drawing Index (signature)
 A fixed-column table of contents on the cover.
 - **Rows:** mono sheet number, project name (title type), kind and team (light draft type, Field Grey), separated by 1px Rule Grey lines.
-- **States:** hover, focus and the row whose sheet is currently in view turn entirely red, including the rule beneath. The current row is tracked by scroll and snaps; it never animates.
+- **Title:** plain "Projects", with "Drawing index · 9 sheets" as the grey tag on the right.
+- **States:** hover, focus and the row whose sheet is currently in view turn entirely red, including the rule beneath; the current row also underlines its name and carries `aria-current`, so the state never rests on colour alone. Nothing is current while the cover is in view. The current row is tracked by scroll and snaps; it never animates.
 
 ### Navigation
 - **Style:** the sticky bar is part of the first sheet's frame, set in the draft type at width 85, tracked 0.1em, uppercase. Boxed initials (1.5px ink outline) on the left, section links on the right ending in an outlined Contact link, then a square 36px theme toggle with a half-filled circle icon.
-- **States:** hover and the section in view turn red (`aria-current`). The Contact link fills red on hover.
-- **Mobile:** below 900px the mark's wordmark hides; below 640px the mark and the Photos link hide and the links tighten.
+- **States:** hover and the section in view turn red; the section in view also takes a 2px underline (`aria-current`). The Contact link fills red on hover.
+- **Mobile:** below 900px the mark's wordmark hides; below 640px the mark and the Photos link hide and the links tighten; below 370px the Skills link hides too. On touch screens the toggle and links grow to 44px targets.
 
 ### Line Drawings, Revision Clouds and Deltas (signature)
-Each project sheet carries a single-weight line drawing of its subject.
+A project sheet with no real capture of the work carries a single-weight line drawing of its subject; one with a capture carries a print instead (below).
 - **Object lines:** 1.4px ink, round joins and caps, no fill. Hatched areas use Bond Tint and a 14% ink mix.
 - **Dimensions:** 0.9px Field Grey leader lines with dot terminals and mono dimension text naming features.
 - **Revision cloud:** a scalloped red path (1.6px, round caps) drawn around the one feature that proves the claim.
@@ -270,13 +271,20 @@ Each project sheet carries a single-weight line drawing of its subject.
 ### Numbered Notes
 Lists on sheets are drawing notes: each item sits on a 1px Rule Grey top rule with a 20px circled mono number to its left. General notes use a mono "1." numeral column instead. Extra notes fold into a disclosure whose summary is an underlined draft-type label with a plus or minus sign.
 
+### Prints
+A real capture of the work (a screen, an app, a device), pinned to a project sheet in place of its drawing. It sits in a 1px ink frame on Bond Tint with a caption tab in the draft type in the bottom-left corner, as on photographs, naming the view; staged content is labelled "sample data" in the tab. The revision delta caption stays beneath. Captures never show real personal data or a client's private app.
+
+### Contact Form
+A title block you fill in. Name and Email sit side by side over a full-width Message (one column on phones), each a ruled field with its draft-type label over a borderless 1rem Public Sans input. Focus draws a 2px Markup Red outline inside the field; an invalid field's label turns red. The submit is the sheet's one stamp ("Send message"); the profile links become text links. One status line beside the stamp says Sending, Sent, or what went wrong and how to fix it, in red for errors. Without JavaScript the form posts straight to Formspree.
+
 ### Photographs
 Square, 1px ink frames on a Bond Tint ground, 3:2 crops. A caption tab in the draft type sits in the bottom-left corner on paper with ink rules; on hover or focus it fills red. Opening a photo shows a square 2px-framed viewer with a ruled header and footer.
 
 ### Motion
 - **Plotting:** when a drawing first enters the viewport (15% above the bottom edge), its object lines draw on as strokes over 1.1s (`cubic-bezier(0.16, 1, 0.3, 1)`), dimensions follow after 0.45s, and the red revision cloud draws last (0.8s, after 0.9s). Hatched fills, dimension text and clock numerals fade in over 0.4s after 0.7s. It plays once per drawing.
 - **Fallbacks:** without JavaScript, with reduced motion, or with `?static`, drawings appear finished.
-- **States snap:** hover, focus, current-row and current-section changes have no transition.
+- **States snap:** hover, focus, press, current-row and current-section changes have no transition.
+- **Hover needs a hovering pointer:** hover rules sit inside `@media (hover: hover)`, so a tap never leaves a red state behind. `:active` shows the same state on every input.
 
 ## Do's and Don'ts
 
@@ -284,6 +292,7 @@ Square, 1px ink frames on a Bond Tint ground, 3:2 crops. A caption tab in the dr
 - **Do** wrap every major section in the double sheet frame (2px ink outside, 1px ink inside at 5px inset) and divide its cells with 1px ink lines.
 - **Do** give every sheet a title block of labelled fields, with the sheet number in mono (A-0n of N).
 - **Do** set titles in uppercase Archivo 800 at width 66, line-height 0.88, large enough to fill the column.
+- **Do** title sections in plain words (Projects, About, Skills, Photos, Open to internships) and carry the drawing-set name (Drawing index, General notes, Materials schedule, Site photographs, Issued for internship) as a grey draft-type tag beside or below the title, never above it.
 - **Do** reserve Markup Red for markups, the current item, status, hover and the single stamp button per sheet.
 - **Do** make state changes snap; the only motion is a drawing plotting itself once.
 - **Do** swap every colour token one for one in the night plot.
