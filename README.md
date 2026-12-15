@@ -47,7 +47,7 @@ into Wave invoices and payment status will show up in the app.
 
 ---
 
-### [Term](https://github.com/gvogas/medDashboard)
+### [Term](https://github.com/gvogas/term)
 
 <sub>Web app · Solo · 750+ commits</sub>
 
@@ -145,18 +145,6 @@ There's more on each one in my [portfolio](https://gvogas.github.io/gvogas/).
 I've also used Java, Rust, .NET, HTML, and CSS.
 
 Outside of class I work on robotics (microcontroller firmware, PID control, sensor fusion). I also play hockey.
-
-## Activity
-
-<details>
-<summary>Contribution graph</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gvogas/gvogas/output/github-snake-dark.svg" />
-  <img alt="A snake eating my GitHub contribution graph" src="https://raw.githubusercontent.com/gvogas/gvogas/output/github-snake.svg" />
-</picture>
-
-</details>
 
 ## Contact
 
