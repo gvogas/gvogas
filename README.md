@@ -121,101 +121,15 @@ An event ticketing site I built with Fadwa Shalby and Lucas Coveyduck. Customers
 
 ---
 
-### [Headroom](https://gvogas.github.io/Spending-Tracker-pages/)
+### More projects
 
-<sub>iPhone app · Solo · Coming to the App Store</sub>
+- **[Headroom](https://gvogas.github.io/Spending-Tracker-pages/)**: an iPhone app that tells you how much you can spend per day until payday. Coming to the App Store. <sub>Swift, SwiftUI · Solo</sub>
+- **[Raspberry Pi home lab](https://github.com/gvogas/pi)**: my own Git server with CI, Grafana dashboards, and a traffic watcher I wrote in Python. <sub>Docker, Tailscale, Scapy · Solo</sub>
+- **[Smart Self-Checkout](https://github.com/gvogas/IoT)**: a small store with RFID checkout and three fridges monitored live. I wrote the sensor, fan and alert code. <sub>Python, Flask, ESP32, MQTT · Team of three</sub>
+- **[AI Study Assistant](https://github.com/gvogas/AI-Study-Assistant)**: turns notes or slides into study guides, flashcards, and quizzes. Built at the MariHacks hackathon. <sub>Python, FastAPI, Groq · Team of four</sub>
+- **Hospital Nightmare**: a first-person horror game set on a hospital night shift. I built the shift timer, sanity system, and walkie-talkie. Private repo. <sub>Unity, C# · Team of five</sub>
 
-Tells you how much you can spend per day until payday. You enter your balance, payday, and bills. No account or bank login, and your data stays on your phone.
-
-- Daily amount = (balance − bills due before payday − savings) ÷ days left
-- Home screen widgets, Siri support, and an Apple Watch app
-
-<code>Swift</code> <code>SwiftUI</code> <code>iOS</code> <code>WidgetKit</code> <code>Siri Shortcuts</code>
-
-<details>
-<summary>More details</summary>
-
-- "Can I afford this?" check that tells you whether a purchase fits
-- Face ID lock, an option to hide amounts, and encrypted backups
-- English and French. Free, with a one-time Pro upgrade, and no tracking.
-
-</details>
-
----
-
-### Hospital Nightmare
-
-<sub>Game · Team of five · Private repo</sub>
-
-A first-person horror game set on a hospital night shift, made in Unity. You finish your duties on each floor, take the lift up, and call for a rescue helicopter from the roof. A doppelgänger shows up more often the higher you go.
-
-- I built the shift timer, pause and admin menus, the sanity system and its sound effects, the doppelgänger ending, and the walkie-talkie with its battery
-- I also made the rooftop helicopters and kept the player's state and items between floors
-
-<code>Unity</code> <code>C#</code>
-
----
-
-### [Raspberry Pi home lab](https://github.com/gvogas/pi)
-
-<sub>Self-hosting · Solo</sub>
-
-A Raspberry Pi 5 that runs my own services, reachable only over my private Tailscale network.
-
-- **Git server**: Forgejo (a self-hosted GitHub) with a CI runner, so Actions jobs run on the Pi
-- **Dashboard**: a start page plus Grafana and Prometheus graphs for every service and the Pi itself
-- **Traffic watcher**: a Python service that uses Scapy to see which container talks to which site, and flags new destinations
-
-<code>Linux</code> <code>Docker Compose</code> <code>Tailscale</code> <code>Forgejo</code> <code>Grafana</code> <code>Prometheus</code> <code>Python</code> <code>Scapy</code>
-
----
-
-### [AI Study Assistant](https://github.com/gvogas/AI-Study-Assistant)
-
-<sub>Hackathon · MariHacks · Team of four</sub>
-
-Turns notes, slides, or a topic into study guides, flashcards, and quizzes. You also get a plant that grows as you study. [Devpost](https://devpost.com/software/ai-study-assistant-giursf)
-
-- Searches the web with Tavily and generates content with LLaMA 3.3 on Groq
-- Builds study plans of up to 30 days and gives more time to topics you got wrong on quizzes
-
-<code>Python</code> <code>FastAPI</code> <code>Groq</code> <code>Tavily</code> <code>SQLite</code> <code>JavaScript</code>
-
-<details>
-<summary>More details</summary>
-
-- Accepts PDF, PowerPoint, text, and Markdown files
-- Coins and upgrades; the plant heals on right answers and loses health on wrong ones
-- Optional Spotify controls
-- JWT login, rate limiting, encrypted Spotify tokens, and pytest tests
-
-</details>
-
----
-
-### [Smart Self-Checkout](https://github.com/gvogas/IoT)
-
-<sub>Hardware · Team of three · School project</sub>
-
-A small self-checkout store running on a Raspberry Pi, built with Oliver D'Avino and Arend Markies. Customers scan items with RFID and pay with a membership card. Three fridges are monitored live.
-
-- Two fridges have an ESP32 that sends temperature and humidity over MQTT. The third has a Bluetooth sensor that also reports light and motion.
-- If a fridge gets too warm, you get an email. Reply YES and the fan turns on.
-
-<code>Python</code> <code>Flask</code> <code>Raspberry Pi</code> <code>ESP32</code> <code>MQTT</code> <code>Bluetooth LE</code> <code>RFID</code> <code>SQLite</code>
-
-<details>
-<summary>More details</summary>
-
-- Loyalty points, emailed receipts with charts, and purchase history
-- Admin pages for products, stock, and customers, with low-stock and restock emails
-- Sales, profit, and tax reports for any period
-- The whole site and the receipt emails in 11 languages
-
-I wrote the ESP32 and sensor code, the Bluetooth sensor bridge, the fan control, the fridge
-dashboard, the email alerts, and the product, inventory, tax, and checkout features.
-
-</details>
+There's more on each one in my [portfolio](https://gvogas.github.io/gvogas/).
 
 ## Skills
 
