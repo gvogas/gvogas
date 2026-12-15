@@ -35,7 +35,7 @@ None binding. Name: George Vogas. Voice: plain, first person, specific, no hype 
 
 ## Evidence on Hand
 
-Real project facts in README.md; photos in `assets/photography/`; OG card in `assets/og-card.png`. No testimonials, employers, or metrics beyond those stated in the README; do not invent any.
+Real project facts in README.md; photos in `assets/photography/`; OG card in `assets/images/og-card.png`. No testimonials, employers, or metrics beyond those stated in the README; do not invent any.
 
 ## Product Principles
 

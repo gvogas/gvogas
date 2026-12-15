@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>404 | George Vogas</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="/gvogas/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/gvogas/assets/icons/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
   <script>
     try {
       var t = localStorage.getItem('theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/gvogas/styles.css?v=20" />
+  <link rel="stylesheet" href="/gvogas/assets/css/styles.css?v=23" />
   <style>
     .missing { min-height: calc(100svh - var(--gutter) * 2); display: grid; grid-template-rows: 1fr auto; }
     .missing__body { padding: var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 24px; }

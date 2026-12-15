@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gvogas/gvogas/main/assets/readme-banner-dark.svg" />
-  <img alt="George Vogas banner with a circuit-board illustration" src="https://raw.githubusercontent.com/gvogas/gvogas/main/assets/readme-banner-light.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gvogas/gvogas/main/assets/readme/banner-dark.png" />
+  <img alt="George Vogas: CS student at Vanier College in Montréal, looking for a winter 2027 internship" src="https://raw.githubusercontent.com/gvogas/gvogas/main/assets/readme/banner-light.png" width="100%" />
 </picture>
 
 <p align="center">
@@ -9,7 +9,7 @@
   <a href="https://devpost.com/Terminator320">Devpost</a>
 </p>
 
-Hi, I'm George. I study computer science at Vanier College and I'm looking for an internship.
+Hi, I'm George. I study computer science at Vanier College and I'm looking for an internship for winter 2027.
 
 Most of what I know I learned by building projects. A few of them have real users: a scheduling app a company uses every day, and a student tracker some of my classmates use. I'm also finishing an iPhone budgeting app for the App Store, building a touchscreen desk display on an ESP32, and running a home lab on a Raspberry Pi.
 
@@ -115,7 +115,7 @@ An event ticketing site I built with Fadwa Shalby and Lucas Coveyduck. Customers
 
 - User accounts, ticket purchases with Stripe, and order history
 - Admin dashboard for creating events, managing ticket stock, and viewing transactions
-- Translations for multiple languages
+- English and French translations
 
 </details>
 
@@ -128,7 +128,7 @@ An event ticketing site I built with Fadwa Shalby and Lucas Coveyduck. Customers
 Tells you how much you can spend per day until payday. You enter your balance, payday, and bills. No account or bank login, and your data stays on your phone.
 
 - Daily amount = (balance − bills due before payday − savings) ÷ days left
-- Home screen widgets and Siri support. An Apple Watch app is built and coming in version 1.1.
+- Home screen widgets, Siri support, and an Apple Watch app
 
 <code>Swift</code> <code>SwiftUI</code> <code>iOS</code> <code>WidgetKit</code> <code>Siri Shortcuts</code>
 
@@ -137,7 +137,7 @@ Tells you how much you can spend per day until payday. You enter your balance, p
 
 - "Can I afford this?" check that tells you whether a purchase fits
 - Face ID lock, an option to hide amounts, and encrypted backups
-- English and French. Every feature is free, and there's no tracking.
+- English and French. Free, with a one-time Pro upgrade, and no tracking.
 
 </details>
 
@@ -245,4 +245,4 @@ Outside of class I work on robotics (microcontroller firmware, PID control, sens
 
 ## Contact
 
-I'm looking for an internship, but I'm also happy to just talk about projects. Message me on [LinkedIn](https://www.linkedin.com/in/georgevogas/).
+I'm looking for an internship for winter 2027, but I'm also happy to just talk about projects. Message me on [LinkedIn](https://www.linkedin.com/in/georgevogas/).
