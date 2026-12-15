@@ -351,7 +351,7 @@ button { -webkit-user-select: none; user-select: none; }
 .photos__more { margin-top: 18px; }
 
 .photo-viewer {
-  width: min(1200px, 94vw); max-height: 94dvh; padding: 0; overscroll-behavior: contain;
+  margin: auto; width: min(1200px, 94vw); max-height: 94dvh; padding: 0; overscroll-behavior: contain;
   background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
 }
 .photo-viewer::backdrop { background: rgb(10 11 13 / 0.82); }
