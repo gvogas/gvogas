@@ -264,7 +264,7 @@ button { -webkit-user-select: none; user-select: none; }
 /* A print: a real capture of the work, framed like a photograph and pinned to the sheet. */
 .print { position: relative; border: 1px solid var(--ink); background: var(--paper-2); }
 .print img { display: block; width: 100%; height: auto; }
-.print__cap {
+.print__cap, .photo__cap {
   position: absolute; left: 0; bottom: 0;
   background: var(--paper); color: var(--ink);
   font: var(--draft); font-stretch: 85%; letter-spacing: 0.1em; text-transform: uppercase;
@@ -293,8 +293,6 @@ button { -webkit-user-select: none; user-select: none; }
 .dim { fill: none; stroke: var(--label); stroke-width: 0.9; }
 .dim circle { fill: var(--label); stroke: none; }
 .dimt { font: 500 12.5px var(--mono); fill: var(--label); }
-.clock { font: 800 34px var(--letter); font-stretch: 70%; fill: var(--ink); }
-.clock--sm { font-size: 30px; }
 .mk { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; }
 
 .sheet > .tb { border: 0; }
@@ -311,10 +309,9 @@ button { -webkit-user-select: none; user-select: none; }
 }
 .js .plot.plotted .dim > path { transition-delay: 0.45s; }
 .js .plot.plotted .mk > path { transition-duration: 0.8s; transition-delay: 0.9s; }
-.js .plot .dw--fill rect, .js .plot .dimt, .js .plot .clock { opacity: 0; }
-.js .plot.plotted .dw--fill rect, .js .plot.plotted .dimt, .js .plot.plotted .clock { opacity: 1; transition: opacity 0.4s 0.7s; }
+.js .plot .dw--fill rect, .js .plot .dimt { opacity: 0; }
+.js .plot.plotted .dw--fill rect, .js .plot.plotted .dimt { opacity: 1; transition: opacity 0.4s 0.7s; }
 .js .plot .dw .pins { stroke-dasharray: 5 4; stroke-dashoffset: 0; }
-.js .plot .dw [stroke-dasharray="4 5"] { stroke-dasharray: 4 5; stroke-dashoffset: 0; }
 
 /* ---------- Notes + schedule ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -350,12 +347,6 @@ button { -webkit-user-select: none; user-select: none; }
   -webkit-touch-callout: none;
 }
 .photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.photo__cap {
-  position: absolute; left: 0; bottom: 0;
-  background: var(--paper); color: var(--ink);
-  font: var(--draft); font-stretch: 85%; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 7px 9px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink);
-}
 .photo:focus-visible .photo__cap { background: var(--red); color: var(--red-ink); }
 .photos__more { margin-top: 18px; }
 
@@ -484,7 +475,7 @@ button.stamp:disabled { cursor: progress; }
   .photo-viewer__stage { grid-template-columns: 1fr 1fr; }
   .photo-viewer__stage img { grid-column: 1 / -1; grid-row: 1; height: calc(100dvh - 190px); }
 }
-/* The four section links fit from about 370px; below that Skills is reached by scrolling. */
+/* The four section links fit from about 370px; below that the Skills link is hidden. */
 @media (max-width: 370px) {
   .bar__nav a[href="#schedule"] { display: none; }
 }
@@ -498,5 +489,5 @@ button.stamp:disabled { cursor: progress; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .plot .dw > *, .js .plot .dim > path, .js .plot .mk > path { stroke-dasharray: none; stroke-dashoffset: 0; }
-  .js .plot .dw--fill rect, .js .plot .dimt, .js .plot .clock { opacity: 1; }
+  .js .plot .dw--fill rect, .js .plot .dimt { opacity: 1; }
 }

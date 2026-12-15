@@ -281,7 +281,7 @@ A title block you fill in. Name and Email sit side by side over a full-width Mes
 Square, 1px ink frames on a Bond Tint ground, 3:2 crops. A caption tab in the draft type sits in the bottom-left corner on paper with ink rules; on hover or focus it fills red. Opening a photo shows a square 2px-framed viewer with a ruled header and footer.
 
 ### Motion
-- **Plotting:** when a drawing first enters the viewport (15% above the bottom edge), its object lines draw on as strokes over 1.1s (`cubic-bezier(0.16, 1, 0.3, 1)`), dimensions follow after 0.45s, and the red revision cloud draws last (0.8s, after 0.9s). Hatched fills, dimension text and clock numerals fade in over 0.4s after 0.7s. It plays once per drawing.
+- **Plotting:** when a drawing first enters the viewport (15% above the bottom edge), its object lines draw on as strokes over 1.1s (`cubic-bezier(0.16, 1, 0.3, 1)`), dimensions follow after 0.45s, and the red revision cloud draws last (0.8s, after 0.9s). Hatched fills and dimension text fade in over 0.4s after 0.7s. It plays once per drawing.
 - **Fallbacks:** without JavaScript, with reduced motion, or with `?static`, drawings appear finished.
 - **States snap:** hover, focus, press, current-row and current-section changes have no transition.
 - **Hover needs a hovering pointer:** hover rules sit inside `@media (hover: hover)`, so a tap never leaves a red state behind. `:active` shows the same state on every input.
