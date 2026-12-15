@@ -5,6 +5,7 @@
 
 <p align="center">
   <a href="https://gvogas.github.io/gvogas/"><strong>Portfolio</strong></a> &nbsp; / &nbsp;
+  <a href="https://gvogas.github.io/gvogas/assets/cv/George-Vogas-CV.pdf">CV</a> &nbsp; / &nbsp;
   <a href="https://www.linkedin.com/in/georgevogas/">LinkedIn</a> &nbsp; / &nbsp;
   <a href="https://devpost.com/Terminator320">Devpost</a>
 </p>

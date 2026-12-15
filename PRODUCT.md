@@ -26,6 +26,7 @@ Static site served from GitHub Pages at https://gvogas.github.io/gvogas/. Plain 
 
 - Projects (site order): ES Pro, Term, Bureau, TicketMaestrix, Headroom, Hospital Nightmare, Raspberry Pi home lab, AI Study Assistant, Smart Self-Checkout. Each has role/team, stack, highlights, and links where public.
 - Links: LinkedIn (primary contact), GitHub (github.com/gvogas), Devpost (Terminator320).
+- The public CV is `assets/cv/George-Vogas-CV.pdf`. It leaves out the phone number on purpose; keep it out of any replacement.
 - Photography (football and hockey, under the name VogasLens) exists in `assets/photography/`.
 - The user asked (Dec 2026) to remake everything as something professional and clean; earlier novelty sections (3D commit city, skill sphere) are not required to survive.
 
